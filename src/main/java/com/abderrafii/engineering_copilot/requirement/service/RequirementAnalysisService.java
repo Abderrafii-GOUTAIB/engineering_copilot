@@ -46,6 +46,7 @@ public class RequirementAnalysisService {
                         """)
                 .user(requirement)
                 .call()
-                .entity(RequirementAnalysis.class);
+                .entity(RequirementAnalysis.class,
+                        ChatClient.EntityParamSpec::useProviderStructuredOutput);
     }
 }
