@@ -1,6 +1,10 @@
 package com.abderrafii.engineering_copilot.requirement.service;
 
+import com.abderrafii.engineering_copilot.ai.validation.TokenBudgetValidator;
 import com.abderrafii.engineering_copilot.requirement.model.RequirementAnalysis;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
@@ -9,13 +13,24 @@ public class RequirementAnalysisService {
 
     private final ChatClient chatClient;
 
-    public RequirementAnalysisService(ChatClient chatClient) {
+    private final TokenBudgetValidator tokenBudgetValidator;
+
+    public RequirementAnalysisService(
+            ChatClient chatClient,
+            TokenBudgetValidator tokenBudgetValidator) {
+
         this.chatClient = chatClient;
+        this.tokenBudgetValidator = tokenBudgetValidator;
     }
+
+    private static final Logger log =
+            LoggerFactory.getLogger(RequirementAnalysisService.class);
 
     public RequirementAnalysis analyze(String requirement) {
 
-        return chatClient.prompt()
+        tokenBudgetValidator.validate(requirement);
+
+        var result = chatClient.prompt()
                 .system("""
                         # ROLE
                         You are a senior software engineering business analyst.
@@ -46,7 +61,20 @@ public class RequirementAnalysisService {
                         """)
                 .user(requirement)
                 .call()
-                .entity(RequirementAnalysis.class,
+                .responseEntity(RequirementAnalysis.class,
                         ChatClient.EntityParamSpec::useProviderStructuredOutput);
+        assert result.response() != null;
+        Usage usage = result.response()
+                .getMetadata()
+                .getUsage();
+
+        log.info(
+                "AI Token Usage | Input: {} | Output: {} | Total: {}",
+                usage.getPromptTokens(),
+                usage.getCompletionTokens(),
+                usage.getTotalTokens()
+        );
+
+        return result.entity();
     }
 }
