@@ -4,6 +4,7 @@ import com.abderrafii.engineering_copilot.document.model.DocumentSearchRequest;
 import com.abderrafii.engineering_copilot.document.model.DocumentSearchResponse;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,14 +21,25 @@ public class DocumentSearchService {
     public List<DocumentSearchResponse> search(
             DocumentSearchRequest request) {
 
+        var builder = SearchRequest.builder()
+                .query(request.query())
+                .topK(request.topK())
+                .similarityThreshold(request.similarityThreshold());
+
+        if (request.source() != null
+                && !request.source().isBlank()) {
+
+            var filter = new FilterExpressionBuilder();
+
+            builder.filterExpression(
+                    filter.eq("source", request.source()).build()
+            );
+        }
+
         var documents = vectorStore.similaritySearch(
-                SearchRequest.builder()
-                        .query(request.query())
-                        .topK(request.topK())
-                        .similarityThreshold(
-                                request.similarityThreshold())
-                        .build()
+                builder.build()
         );
+
 
         return documents.stream()
                 .map(document -> new DocumentSearchResponse(

@@ -15,6 +15,8 @@ public record DocumentSearchRequest(
         @NotNull
         @DecimalMin("0.0")
         @DecimalMax("1.0")
-        Double similarityThreshold
+        Double similarityThreshold,
+
+        String source
 
 ) {}
