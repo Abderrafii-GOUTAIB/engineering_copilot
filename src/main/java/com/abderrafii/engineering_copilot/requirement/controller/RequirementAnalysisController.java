@@ -1,6 +1,6 @@
 package com.abderrafii.engineering_copilot.requirement.controller;
 
-import com.abderrafii.engineering_copilot.requirement.model.RequirementAnalysis;
+import com.abderrafii.engineering_copilot.requirement.model.RequirementAnalysisResponse;
 import com.abderrafii.engineering_copilot.requirement.model.RequirementRequest;
 import com.abderrafii.engineering_copilot.requirement.service.RequirementAnalysisService;
 import jakarta.validation.Valid;
@@ -20,7 +20,7 @@ public class RequirementAnalysisController {
     }
 
     @PostMapping("/analyze")
-    public RequirementAnalysis analyze(
+    public RequirementAnalysisResponse analyze(
             @Valid @RequestBody RequirementRequest request) {
 
         return service.analyze(request.requirement());
