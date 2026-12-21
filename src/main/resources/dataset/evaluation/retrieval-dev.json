@@ -1,0 +1,973 @@
+[
+  {
+    "id": "a3d9b101765048f4b61cbd3eaa2439582ebb5c77",
+    "query": "In the paper \"Zero-shot Reading Comprehension by Cross-lingual Transfer Learning with Multi-lingual Language Representation Model\", What source-target language pairs were used in this work? ",
+    "type": "multi",
+    "expectedAnswer": "English; Chinese; Korean; we translated the English and Chinese datasets into more languages, with Google Translate",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+            "section": "Section 3 - Zero-shot Transfer with Multi-BERT ::: Experimental Setup and Data",
+            "text": "We have training and testing sets in three different languages: English, Chinese and Korean. The English dataset is SQuAD BIBREF2. The Chinese dataset is DRCD BIBREF14, a Chinese RC dataset with 30,000+ examples in the training set and 10,000+ examples in the development set. The Korean dataset is KorQuAD BIBREF15, a Korean RC dataset with 60,000+ examples in the training set and 10,000+ examples in the development set, created in exactly the same procedure as SQuAD. We always use the development sets of SQuAD, DRCD and KorQuAD for testing since the testing sets of the corpora have not been released yet."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+            "section": "Section 3 - Zero-shot Transfer with Multi-BERT ::: Experimental Setup and Data",
+            "text": "Next, to construct a diverse cross-lingual RC dataset with compromised quality, we translated the English and Chinese datasets into more languages, with Google Translate. An obvious issue with this method is that some examples might no longer have a recoverable span. To solve the problem, we use fuzzy matching to find the most possible answer, which calculates minimal edit distance between translated answer and all possible spans. If the minimal edit distance is larger than min(10, lengths of translated answer - 1), we drop the examples during training, and treat them as noise when testing. In this way, we can recover more than 95% of examples. The following generated datasets are recovered with same setting."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What source-target language pairs were used in this work? ",
+    "paperId": "1909.09587",
+    "annotationId": "bac5971265af8bd80fadec91222358d19fb24d53"
+  },
+  {
+    "id": "009ce6f2bea67e7df911b3f93443b23467c9f4a1",
+    "query": "In the paper \"Zero-shot Reading Comprehension by Cross-lingual Transfer Learning with Multi-lingual Language Representation Model\", What model is used as a baseline?  ",
+    "type": "single",
+    "expectedAnswer": "pre-trained multi-BERT",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+            "section": "Section 2 - Zero-shot Transfer with Multi-BERT",
+            "text": "Multi-BERT has showcased its ability to enable cross-lingual zero-shot learning on the natural language understanding tasks including XNLI BIBREF19, NER, POS, Dependency Parsing, and so on. We now seek to know if a pre-trained multi-BERT has ability to solve RC tasks in the zero-shot setting."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What model is used as a baseline?  ",
+    "paperId": "1909.09587",
+    "annotationId": "5bf3e125dabc09d06b951726da5e62f5eeb9a355"
+  },
+  {
+    "id": "55569d0a4586d20c01268a80a7e31a17a18198e2",
+    "query": "In the paper \"Zero-shot Reading Comprehension by Cross-lingual Transfer Learning with Multi-lingual Language Representation Model\", what does the model learn in zero-shot setting?",
+    "type": "multi",
+    "expectedAnswer": "we simply adopted the official training script of BERT, with default hyperparameters, to fine-tune each model until training loss converged",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+            "section": "Section 3 - Zero-shot Transfer with Multi-BERT ::: Experimental Setup and Data",
+            "text": "We have training and testing sets in three different languages: English, Chinese and Korean. The English dataset is SQuAD BIBREF2. The Chinese dataset is DRCD BIBREF14, a Chinese RC dataset with 30,000+ examples in the training set and 10,000+ examples in the development set. The Korean dataset is KorQuAD BIBREF15, a Korean RC dataset with 60,000+ examples in the training set and 10,000+ examples in the development set, created in exactly the same procedure as SQuAD. We always use the development sets of SQuAD, DRCD and KorQuAD for testing since the testing sets of the corpora have not been released yet."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+            "section": "Section 3 - Zero-shot Transfer with Multi-BERT ::: Experimental Setup and Data",
+            "text": "The pre-trained multi-BERT is the official released one. This multi-lingual version of BERT were pre-trained on corpus in 104 languages. Data in different languages were simply mixed in batches while pre-training, without additional effort to align between languages. When fine-tuning, we simply adopted the official training script of BERT, with default hyperparameters, to fine-tune each model until training loss converged."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what does the model learn in zero-shot setting?",
+    "paperId": "1909.09587",
+    "annotationId": "f78bf44a10f7a5af00e253c01cb277af0d1581bb"
+  },
+  {
+    "id": "051df74dc643498e95d16e58851701628fdfd43e",
+    "query": "In the paper \"Affective Behaviour Analysis of On-line User Interactions: Are On-line Support Groups more Therapeutic than Twitter?\", How did they obtain the OSG dataset?",
+    "type": "single",
+    "expectedAnswer": "crawling and pre-processing an OSG web forum",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "affective-behaviour-analysis-of-on-line-user-interactions-are-on-line-support-groups-more-therapeutic-than-twitter.md",
+            "section": "Section 6 - Datasets ::: OSG",
+            "text": "Our data has been developed by crawling and pre-processing an OSG web forum. The forum has a great variety of different groups such as depression, anxiety, stress, relationship, cancer, sexually transmitted diseases, etc. Each conversation starts with one post and can contain multiple comments. Each post or comment is represented by a poster, a timestamp, a list of users it is referencing to, thread id, a comment id and a conversation id. The thread id is the same for comments replying to each other, otherwise it is different. The thread id is increasing with time. Thus, it provides ordering among threads; whereas the timestamp provides ordering in the thread."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How did they obtain the OSG dataset?",
+    "paperId": "1911.01371",
+    "annotationId": "d813b148249b481407411e27dc47d283228c14e1"
+  },
+  {
+    "id": "33554065284110859a8ea3ca7346474ab2cab100",
+    "query": "In the paper \"Affective Behaviour Analysis of On-line User Interactions: Are On-line Support Groups more Therapeutic than Twitter?\", How large is the Twitter dataset?",
+    "type": "single",
+    "expectedAnswer": "1,873 Twitter conversation threads, roughly 14k tweets",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "affective-behaviour-analysis-of-on-line-user-interactions-are-on-line-support-groups-more-therapeutic-than-twitter.md",
+            "section": "Section 5 - Datasets ::: Twitter",
+            "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted. A conversation in the dataset consists of at least 4 tweets. Even though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How large is the Twitter dataset?",
+    "paperId": "1911.01371",
+    "annotationId": "a3a5f60c6bc71228ec98801e8c704a57cdcd8d7d"
+  },
+  {
+    "id": "4c07c33dfaf4f3e6db55e377da6fa69825d0ba15",
+    "query": "In the paper \"Sentiment Analysis of Twitter Data for Predicting Stock Market Movements\", What is the dimension of the embeddings?",
+    "type": "single",
+    "expectedAnswer": "300",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "sentiment-analysis-of-twitter-data-for-predicting-stock-market-movements.md",
+            "section": "Section 6 - Feature Extraction",
+            "text": "Word2vec representation is far better, advanced and a recent technique which functions by mapping words to a 300 dimensional vector representations. Once every word of the language has been mapped to a unique vector, vectors of words can be summed up yielding a resultant vector for any given collection of words BIBREF19 . Relationship between the words is exactly retained in this form of representation. Word vectors difference between Rome and Italy is very close to the difference between vectors of France and Paris This sustained relationship between word concepts makes word2vec model very attractive for textual analysis. In this representation, resultant vector which is sum of 300 dimensional vectors of all words in a tweet acts as features to the model."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What is the dimension of the embeddings?",
+    "paperId": "1610.09225",
+    "annotationId": "6f5545ce74c54ca7399ece882f170e5710e3c100"
+  },
+  {
+    "id": "b1ce129678e37070e69f01332f1a8587e18e06b0",
+    "query": "In the paper \"Sentiment Analysis of Twitter Data for Predicting Stock Market Movements\", What dataset is used to train the model?",
+    "type": "single",
+    "expectedAnswer": "2,50,000 tweets; Stock opening and closing prices of Microsoft from August 31st, 2015 to August 25th, 2016",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "sentiment-analysis-of-twitter-data-for-predicting-stock-market-movements.md",
+            "section": "Section 3 - Data Collection",
+            "text": "A total of 2,50,000 tweets over a period of August 31st, 2015 to August 25th,2016 on Microsoft are extracted from twitter API BIBREF15 . Twitter4J is a java application which helps us to extract tweets from twitter. The tweets were collected using Twitter API and filtered using keywords like $ MSFT, # Microsoft, #Windows etc. Not only the opinion of public about the company's stock but also the opinions about products and services offered by the company would have a significant impact and are worth studying. Based on this principle, the keywords used for filtering are devised with extensive care and tweets are extracted in such a way that they represent the exact emotions of public about Microsoft over a period of time. The news on twitter about Microsoft and tweets regarding the product releases were also included. Stock opening and closing prices of Microsoft from August 31st, 2015 to August 25th, 2016 are obtained from Yahoo! Finance BIBREF16 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What dataset is used to train the model?",
+    "paperId": "1610.09225",
+    "annotationId": "d03bc79638cb60b59ac4b7c9714e11b6ed56e136"
+  },
+  {
+    "id": "5aa12b4063d6182a71870c98e4e1815ff3dc8a72",
+    "query": "In the paper \"To lemmatize or not to lemmatize: how word normalisation affects ELMo performance in word sense disambiguation\", Do the authors mention any downside of lemmatizing input before training ELMo?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "to-lemmatize-or-not-to-lemmatize-how-word-normalisation-affects-elmo-performance-in-word-sense-disambiguation.md",
+            "section": "Section 6 - Qualitative analysis",
+            "text": "russianДомино is the only target noun in the RUSSE'18 that has no inflected forms, since it is a borrowed word. This leaves no room for improvement when using lemma-based ELMo models: all tokens of this word are already identical. At the same time, some information about inflected word forms in the context can be useful, but it is lost during lemmatization, and this leads to the decreased score. Arguably, this means that lemmatization brings along both advantages and disadvantages for WSD with ELMo. For inflected words (which constitute the majority of Russian vocabulary) profits outweigh the losses, but for atypical non-changeable words it can be the opposite."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do the authors mention any downside of lemmatizing input before training ELMo?",
+    "paperId": "1909.03135",
+    "annotationId": "6bff9ac6ac58075ee5fb0df2f238c900eec8f91d"
+  },
+  {
+    "id": "22815878083ebd2f9e08bc33a5e733063dac7a0f",
+    "query": "In the paper \"To lemmatize or not to lemmatize: how word normalisation affects ELMo performance in word sense disambiguation\", What other examples of morphologically-rich languages do the authors give?",
+    "type": "single",
+    "expectedAnswer": "Russian",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "to-lemmatize-or-not-to-lemmatize-how-word-normalisation-affects-elmo-performance-in-word-sense-disambiguation.md",
+            "section": "Section 1 - Introduction",
+            "text": "For the Russian language, with its rich morphology, lemmatizing the training and testing data for ELMo representations yields small but consistent improvements in the WSD task. This is unlike English, where the differences are negligible."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What other examples of morphologically-rich languages do the authors give?",
+    "paperId": "1909.03135",
+    "annotationId": "4777f06304cf7779e0285d51a80f45fddb26e499"
+  },
+  {
+    "id": "220d11a03897d85af91ec88a9b502815c7d2b6f3",
+    "query": "In the paper \"To lemmatize or not to lemmatize: how word normalisation affects ELMo performance in word sense disambiguation\", Why is lemmatization not necessary in English?",
+    "type": "single",
+    "expectedAnswer": "Advanced neural architectures and contextualized embedding models learn how to handle spelling and morphology variations.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "to-lemmatize-or-not-to-lemmatize-how-word-normalisation-affects-elmo-performance-in-word-sense-disambiguation.md",
+            "section": "Section 1 - Introduction",
+            "text": "A long-standing tradition if the field of applying deep learning to NLP tasks can be summarised as follows: as minimal pre-processing as possible. It is widely believed that lemmatization or other text input normalisation is not necessary. Advanced neural architectures based on character input (CNNs, BPE, etc) are supposed to be able to learn how to handle spelling and morphology variations themselves, even for languages with rich morphology: `just add more layers!'. Contextualised embedding models follow this tradition: as a rule, they are trained on raw text collections, with minimal linguistic pre-processing. Below, we show that this is not entirely true."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Why is lemmatization not necessary in English?",
+    "paperId": "1909.03135",
+    "annotationId": "d1a1ed60da633064be199f1f3274ec6969e74f78"
+  },
+  {
+    "id": "fa30a938b58fc05131c3854f12efe376cbad887f",
+    "query": "In the paper \"Distant supervision for emotion detection using Facebook reactions\", What was their performance on emotion detection?",
+    "type": "single",
+    "expectedAnswer": "Answer with content missing: (Table 3) Best author's model B-M average micro f-score is 0.409, 0.459, 0.411 on Affective, Fairy Tales and ISEAR datasets respectively. ",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "distant-supervision-for-emotion-detection-using-facebook-reactions.md",
+            "section": "Section 12 - Results",
+            "text": "In Table TABREF26 we report the results of our model on the three datasets standardly used for the evaluation of emotion classification, which we have described in Section SECREF3 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What was their performance on emotion detection?",
+    "paperId": "1611.02988",
+    "annotationId": "a5c902e37d0e1cd5150a0c44a2b0f68bb8c2f1ed"
+  },
+  {
+    "id": "f875337f2ecd686cd7789e111174d0f14972638d",
+    "query": "In the paper \"Distant supervision for emotion detection using Facebook reactions\", Which existing benchmarks did they compare to?",
+    "type": "single",
+    "expectedAnswer": "Affective Text; Fairy Tales; ISEAR",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "distant-supervision-for-emotion-detection-using-facebook-reactions.md",
+            "section": "Section 3 - Emotion datasets",
+            "text": "Three datasets annotated with emotions are commonly used for the development and evaluation of emotion detection systems, namely the Affective Text dataset, the Fairy Tales dataset, and the ISEAR dataset. In order to compare our performance to state-of-the-art results, we have used them as well. In this Section, in addition to a description of each dataset, we provide an overview of the emotions used, their distribution, and how we mapped them to those we obtained from Facebook posts in Section SECREF7 . A summary is provided in Table TABREF8 , which also shows, in the bottom row, what role each dataset has in our experiments: apart from the development portion of the Affective Text, which we used to develop our models (Section SECREF4 ), all three have been used as benchmarks for our evaluation."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which existing benchmarks did they compare to?",
+    "paperId": "1611.02988",
+    "annotationId": "5dfbb5210ea58b1ef9cbe761ccb3fda267932664"
+  },
+  {
+    "id": "de53af4eddbc30c808d90b8a11a29217d377569e",
+    "query": "In the paper \"Distant supervision for emotion detection using Facebook reactions\", Which Facebook pages did they look at?",
+    "type": "single",
+    "expectedAnswer": "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "distant-supervision-for-emotion-detection-using-facebook-reactions.md",
+            "section": "Section 2 - Facebook reactions as labels",
+            "text": "We collected Facebook posts and their corresponding reactions from public pages using the Facebook API, which we accessed via the Facebook-sdk python library. We chose different pages (and therefore domains and stances), aiming at a balanced and varied dataset, but we did so mainly based on intuition (see Section SECREF4 ) and with an eye to the nature of the datasets available for evaluation (see Section SECREF5 ). The choice of which pages to select posts from is far from trivial, and we believe this is actually an interesting aspect of our approach, as by using different Facebook pages one can intrinsically tackle the domain-adaptation problem (See Section SECREF6 for further discussion on this). The final collection of Facebook pages for the experiments described in this paper is as follows: FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which Facebook pages did they look at?",
+    "paperId": "1611.02988",
+    "annotationId": "7be7cbbad537d942af36140ae2810e5028d26f3f"
+  },
+  {
+    "id": "440faf8d0af8291d324977ad0f68c8d661fe365e",
+    "query": "In the paper \"Text Classification based on Word Subspace with Term-Frequency\", Which dataset has been used in this work?",
+    "type": "single",
+    "expectedAnswer": "Reuters-8 dataset without stop words",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "text-classification-based-on-word-subspace-with-term-frequency.md",
+            "section": "Section 8 - Experimental Evaluation",
+            "text": "In this section we describe the experiments performed to demonstrate the validity of our proposed method and its extension. We used the Reuters-8 dataset without stop words from BIBREF27 aiming at single-label classification, which is a preprocessed format of the Reuters-21578. Words in the texts were considered as they appeared, without performing stemming or typo correction. This database has eight different classes with the number of samples varying from 51 to over 3000 documents, as can be seen in Table 1 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which dataset has been used in this work?",
+    "paperId": "1806.03125",
+    "annotationId": "254f8c852f0c98665a08099e4dc2fbfacdd67b3d"
+  },
+  {
+    "id": "0ec56e15005a627d0b478a67fd627a9d85c3920e",
+    "query": "In the paper \"Text Classification based on Word Subspace with Term-Frequency\", What can word subspace represent?",
+    "type": "single",
+    "expectedAnswer": "Word vectors, usually in the context of others within the same class",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "text-classification-based-on-word-subspace-with-term-frequency.md",
+            "section": "Section 1 - Introduction",
+            "text": "To tackle this problem, we introduce the novel concept of word subspace. It is mathematically defined as a low dimensional linear subspace in a word vector space with high dimensionality. Given that words from texts of the same class belong to the same context, it is possible to model word vectors of each class as word subspaces and efficiently compare them in terms of similarity by using canonical angles between the word subspaces. Through this representation, most of the variability of the class is retained. Consequently, a word subspace can effectively and compactly represent the context of the corresponding text. We achieve this framework through the mutual subspace method (MSM) BIBREF9 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What can word subspace represent?",
+    "paperId": "1806.03125",
+    "annotationId": "339dccb7dc31e8473268f27cec6f984f24ee876e"
+  },
+  {
+    "id": "455d4ef8611f62b1361be4f6387b222858bb5e56",
+    "query": "In the paper \"Data Collection for Interactive Learning through the Dialog\", How was this data collected?",
+    "type": "single",
+    "expectedAnswer": "CrowdFlower",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "data-collection-for-interactive-learning-through-the-dialog.md",
+            "section": "Section 5 - Dataset Collection Process",
+            "text": "However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How was this data collected?",
+    "paperId": "1603.09631",
+    "annotationId": "7c29e584be8349749a3e366af7fbf88f5d9e090d"
+  },
+  {
+    "id": "bc16ce6e9c61ae13d46970ebe6c4728a47f8f425",
+    "query": "In the paper \"Data Collection for Interactive Learning through the Dialog\", What is the average length of dialog?",
+    "type": "single",
+    "expectedAnswer": "4.49 turns",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "data-collection-for-interactive-learning-through-the-dialog.md",
+            "section": "Section 11 - Dataset Properties",
+            "text": "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions randomly chosen from training examples of Simple questions BIBREF7 dataset. From this dataset we also took the correct answers in form of Freebase entities."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What is the average length of dialog?",
+    "paperId": "1603.09631",
+    "annotationId": "316a0507040c06a18e68201ee4e3172e4270f3cf"
+  },
+  {
+    "id": "b46c0015a122ee5fb95c2a45691cb97f80de1bb6",
+    "query": "In the paper \"Adaptive Semi-supervised Learning for Cross-domain Sentiment Classification\", What is the architecture of the model?",
+    "type": "multi",
+    "expectedAnswer": "one-layer CNN structure from previous works BIBREF22 , BIBREF4",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 3 - Notations and Model Overview",
+            "text": "For the proposed model, we denote INLINEFORM0 parameterized by INLINEFORM1 as a neural-based feature encoder that maps documents from both domains to a shared feature space, and INLINEFORM2 parameterized by INLINEFORM3 as a fully connected layer with softmax activation serving as the sentiment classifier. We aim to learn feature representations that are domain-invariant and at the same time discriminative on both domains, thus we simultaneously consider three factors in our objective: (1) minimize the classification error on the labeled source examples; (2) minimize the domain discrepancy; and (3) leverage unlabeled data via semi-supervised learning."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 6 - CNN Encoder Implementation",
+            "text": "We have left the feature encoder INLINEFORM0 unspecified, for which, a few options can be considered. In our implementation, we adopt a one-layer CNN structure from previous works BIBREF22 , BIBREF4 , as it has been demonstrated to work well for sentiment classification tasks. Given a review document INLINEFORM1 consisting of INLINEFORM2 words, we begin by associating each word with a continuous word embedding BIBREF23 INLINEFORM3 from an embedding matrix INLINEFORM4 , where INLINEFORM5 is the vocabulary size and INLINEFORM6 is the embedding dimension. INLINEFORM7 is jointly updated with other network parameters during training. Given a window of dense word embeddings INLINEFORM8 , the convolution layer first concatenates these vectors to form a vector INLINEFORM9 of length INLINEFORM10 and then the output vector is computed by Equation ( EQREF11 ): DISPLAYFORM0"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What is the architecture of the model?",
+    "paperId": "1809.00530",
+    "annotationId": "ded38c0efddb9da4061ffe6ce1f7fa7876c06649"
+  },
+  {
+    "id": "5b7a4994bfdbf8882f391adf1cd2218dbc2255a0",
+    "query": "In the paper \"Adaptive Semi-supervised Learning for Cross-domain Sentiment Classification\", What are the baseline methods?",
+    "type": "multi",
+    "expectedAnswer": "(1) Naive; (2) mSDA BIBREF7; (3) NaiveNN; (4) AuxNN BIBREF4; (5) ADAN BIBREF16; (6) MMD",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "We compare with the following baselines:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(1) Naive: A non-domain-adaptive baseline with bag-of-words representations and SVM classifier trained on the source domain."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(2) mSDA BIBREF7 : This is the state-of-the-art method based on discrete input features. Top 1000 bag-of-words features are kept as pivot features. We set the number of stacked layers to 3 and the corruption probability to 0.5."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(3) NaiveNN: This is a non-domain-adaptive CNN trained on source domain, which is a variant of our model by setting INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 to zeros."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(4) AuxNN BIBREF4 : This is a neural model that exploits auxiliary tasks, which has achieved state-of-the-art results on cross-domain sentiment classification. The sentence encoder used in this model is the same as ours."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(5) ADAN BIBREF16 : This method exploits adversarial training to reduce representation difference between domains. The original paper uses a simple feedforward network as encoder. For fair comparison, we replace it with our CNN-based encoder. We train 5 iterations on the discriminator per iteration on the encoder and sentiment classifier as suggested in their paper."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 10 - Models for Comparison",
+            "text": "(6) MMD: MMD has been widely used for minimizing domain discrepancy on images. In those works BIBREF9 , BIBREF13 , variants of deep CNNs are used for encoding images and the MMDs of multiple layers are jointly minimized. In NLP, adding more layers of CNNs may not be very helpful and thus those models from image-related tasks can not be directly applied to our problem. To compare with MMD-based method, we train a model that jointly minimize the classification loss INLINEFORM0 on the source domain and MMD between INLINEFORM1 and INLINEFORM2 . For computing MMD, we use a Gaussian RBF which is a common choice for characteristic kernel."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are the baseline methods?",
+    "paperId": "1809.00530",
+    "annotationId": "81419a3603ab9056e05fb076731bf4249fe07689"
+  },
+  {
+    "id": "9176d2ba1c638cdec334971c4c7f1bb959495a8e",
+    "query": "In the paper \"Adaptive Semi-supervised Learning for Cross-domain Sentiment Classification\", What are the source and target domains?",
+    "type": "multi",
+    "expectedAnswer": "we use set 1 of the source domain as the only source with sentiment label information during training, and we evaluate the trained model on set 1 of the target domain; Book (BK), Electronics (E), Beauty (BT), and Music (M)",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 7 - Datasets and Experimental Settings",
+            "text": "Small-scale datasets: Our new dataset was derived from the large-scale Amazon datasets released by McAuley et al. ( BIBREF24 ). It contains four domains: Book (BK), Electronics (E), Beauty (BT), and Music (M). Each domain contains two datasets. Set 1 contains 6000 instances with exactly balanced class labels, and set 2 contains 6000 instances that are randomly sampled from the large dataset, preserving the original label distribution, which we believe better reflects the label distribution in real life. The examples in these two sets do not overlap. Detailed statistics of the generated datasets are given in Table TABREF9 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+            "section": "Section 7 - Datasets and Experimental Settings",
+            "text": "In all our experiments on the small-scale datasets, we use set 1 of the source domain as the only source with sentiment label information during training, and we evaluate the trained model on set 1 of the target domain. Since we cannot control the label distribution of unlabeled data during training, we consider two different settings:"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are the source and target domains?",
+    "paperId": "1809.00530",
+    "annotationId": "535f4e068c10cfe5a3f0d9f2312b4fba169ba9d8"
+  },
+  {
+    "id": "5c5aeee83ea3b34f5936404f5855ccb9869356c1",
+    "query": "In the paper \"Adaptively Sparse Transformers\", What tasks are used for evaluation?",
+    "type": "multi",
+    "expectedAnswer": "four machine translation tasks: German -> English, Japanese -> English, Romanian -> English, English -> German",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 8 - Experiments",
+            "text": "We apply our adaptively sparse Transformers on four machine translation tasks. For comparison, a natural baseline is the standard Transformer architecture using the softmax transform in its multi-head attention mechanisms. We consider two other model variants in our experiments that make use of different normalizing transformations:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 9 - Experiments ::: Datasets.",
+            "text": "IWSLT 2017 German $\\rightarrow $ English BIBREF27: 200K sentence pairs."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 9 - Experiments ::: Datasets.",
+            "text": "KFTT Japanese $\\rightarrow $ English BIBREF28: 300K sentence pairs."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 9 - Experiments ::: Datasets.",
+            "text": "WMT 2016 Romanian $\\rightarrow $ English BIBREF29: 600K sentence pairs."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 9 - Experiments ::: Datasets.",
+            "text": "WMT 2014 English $\\rightarrow $ German BIBREF30: 4.5M sentence pairs."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What tasks are used for evaluation?",
+    "paperId": "1909.00015",
+    "annotationId": "0b47efe11c866b21fe1767b1a0ede6228025f81d"
+  },
+  {
+    "id": "5913930ce597513299e4b630df5e5153f3618038",
+    "query": "In the paper \"Adaptively Sparse Transformers\", How does their model improve interpretability compared to softmax transformers?",
+    "type": "single",
+    "expectedAnswer": "the attention heads in the proposed adaptively sparse Transformer can specialize more and with higher confidence",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "adaptively-sparse-transformers.md",
+            "section": "Section 23 - Conclusion and Future Work",
+            "text": "In particular, we analyzed how the attention heads in the proposed adaptively sparse Transformer can specialize more and with higher confidence. Our adaptivity strategy relies only on gradient-based optimization, side-stepping costly per-head hyper-parameter searches. Further speed-ups are possible by leveraging more parallelism in the bisection algorithm for computing $\\alpha $-entmax."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How does their model improve interpretability compared to softmax transformers?",
+    "paperId": "1909.00015",
+    "annotationId": "88cd24b41b1f658522fcd3bb1060809343cf8f49"
+  },
+  {
+    "id": "73906462bd3415f23d6378590a5ba28709b17605",
+    "query": "In the paper \"Translation Artifacts in Cross-lingual Transfer Learning\", What are examples of these artificats?",
+    "type": "multi",
+    "expectedAnswer": "the degree of lexical overlap between them; presence of negation words",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 1 - Introduction",
+            "text": "Despite overlooked to date, we show that such mismatch has a notable impact in the performance of existing cross-lingual models. By using back-translation BIBREF3 to paraphrase each training instance, we obtain another English version of the training set that better resembles the test set, obtaining substantial improvements for the Translate-Test and Zero-Shot approaches in cross-lingual Natural Language Inference (NLI). While improvements brought by machine translation have previously been attributed to data augmentation BIBREF4, we reject this hypothesis and show that the phenomenon is only present in translated test sets, but not in original ones. Instead, our analysis reveals that this behavior is caused by subtle artifacts arising from the translation process itself. In particular, we show that translating different parts of each instance separately (e.g. the premise and the hypothesis in NLI) can alter superficial patterns in the data (e.g. the degree of lexical overlap between them), which severely affects the generalization ability of current models. Based on the gained insights, we improve the state-of-the-art in XNLI, and show that some previous findings need to be reconsidered in the light of this phenomenon."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 16 - NLI experiments ::: Stress tests",
+            "text": "In order to better understand how systems trained on original and translated data differ, we run additional experiments on the NLI Stress Tests BIBREF19, which were designed to test the robustness of NLI models to specific linguistic phenomena in English. The benchmark consists of a competence test, which evaluates the ability to understand antonymy relation and perform numerical reasoning, a distraction test, which evaluates the robustness to shallow patterns like lexical overlap and the presence of negation words, and a noise test, which evaluates robustness to spelling errors. Just as with previous experiments, we report results for the best epoch checkpoint in each test set."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are examples of these artificats?",
+    "paperId": "2004.04721",
+    "annotationId": "614ee0ce06fe50e9cb88236d8cea36cb17949e01"
+  },
+  {
+    "id": "5bc1dc6ebcb88fd0310b21d2a74939e35a4c1a11",
+    "query": "In the paper \"Translation Artifacts in Cross-lingual Transfer Learning\", What are the languages they use in their experiment?",
+    "type": "single",
+    "expectedAnswer": "English; Spanish; Finnish",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 8 - Experimental design ::: Training variants",
+            "text": "We try 3 variants of each training set to fine-tune our models: (i) the original one in English (Orig), (ii) an English paraphrase of it generated through back-translation using Spanish or Finnish as pivot (BT-ES and BT-FI), and (iii) a machine translated version in Spanish or Finnish (MT-ES and MT-FI). For sentences occurring multiple times in the training set (e.g. premises repeated for multiple hypotheses), we use the exact same translation for all occurrences, as our goal is to understand the inherent effect of translation rather than its potential application as a data augmentation method."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are the languages they use in their experiment?",
+    "paperId": "2004.04721",
+    "annotationId": "821a687d872ac34d23ef186e1d82a956ee4c5375"
+  },
+  {
+    "id": "88bf368491f9613767f696f84b4bb1f5a7d7cb48",
+    "query": "In the paper \"Translation Artifacts in Cross-lingual Transfer Learning\", Does the professional translation or the machine translation introduce the artifacts?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 26 - Conclusions",
+            "text": "In this paper, we have shown that both human and machine translation can alter superficial patterns in data, which requires reconsidering previous findings in cross-lingual transfer learning. Based on the gained insights, we have improved the state-of-the-art in XNLI for the Translate-Test and Zero-Shot approaches by a substantial margin. Finally, we have shown that the phenomenon is not specific to NLI but also affects QA, although it is less pronounced there thanks to the translation procedure used in the corresponding benchmarks. So as to facilitate similar studies in the future, we release our NLI dataset, which, unlike previous benchmarks, was annotated in a non-English language and human translated into English."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Does the professional translation or the machine translation introduce the artifacts?",
+    "paperId": "2004.04721",
+    "annotationId": "ab09687569601d6df67231c03e994048ed73ad36"
+  },
+  {
+    "id": "0737954caf66f2b4c898b356d2a3c43748b9706b",
+    "query": "In the paper \"Translation Artifacts in Cross-lingual Transfer Learning\", Do they recommend translating the premise and hypothesis together?",
+    "type": "single",
+    "expectedAnswer": "No",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 16 - NLI experiments ::: Stress tests",
+            "text": "As shown in Table TABREF23, Orig outperforms BT-FI and MT-FI on the competence test by a large margin, but the opposite is true on the distraction test. In particular, our results show that BT-FI and MT-FI are less reliant on lexical overlap and the presence of negative words. This feels intuitive, as translating the premise and hypothesis independently—as BT-FI and MT-FI do—is likely to reduce the lexical overlap between them. More generally, the translation process can alter similar superficial patterns in the data, which NLI models are sensitive to (§SECREF2). This would explain why the resulting models have a different behavior on different stress tests."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do they recommend translating the premise and hypothesis together?",
+    "paperId": "2004.04721",
+    "annotationId": "e99b4356aba51f5b6dc1d500eeef7a3feb408e59"
+  },
+  {
+    "id": "664b3eadc12c8dde309e8bbd59e9af961a433cde",
+    "query": "In the paper \"Translation Artifacts in Cross-lingual Transfer Learning\", Is the improvement over state-of-the-art statistically significant?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+            "section": "Section 26 - Conclusions",
+            "text": "In this paper, we have shown that both human and machine translation can alter superficial patterns in data, which requires reconsidering previous findings in cross-lingual transfer learning. Based on the gained insights, we have improved the state-of-the-art in XNLI for the Translate-Test and Zero-Shot approaches by a substantial margin. Finally, we have shown that the phenomenon is not specific to NLI but also affects QA, although it is less pronounced there thanks to the translation procedure used in the corresponding benchmarks. So as to facilitate similar studies in the future, we release our NLI dataset, which, unlike previous benchmarks, was annotated in a non-English language and human translated into English."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Is the improvement over state-of-the-art statistically significant?",
+    "paperId": "2004.04721",
+    "annotationId": "104b1b58cc612bd32bb3bd8cd4417d2b84e43a87"
+  },
+  {
+    "id": "22744c3bc68f120669fc69490f8e539b09e34b94",
+    "query": "In the paper \"The Fine Line between Linguistic Generalization and Failure in Seq2Seq-Attention Models\", Can the findings of this paper be generalized to a general-purpose task?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "the-fine-line-between-linguistic-generalization-and-failure-in-seq2seq-attention-models.md",
+            "section": "Section 7 - Conclusions",
+            "text": "The variability in generalization on uncharacteristic inputs (and thus, the extent of linguistic generalization) given different random seeds is alarming, particularly given the fact that the standard test set performance remains mostly the same regardless. The task presented here was easy and simple to analyze, however, future work may be done on natural language tasks. If these properties hold it might indicate that a new evaluation paradigm for NLP should be pushed; one that emphasizes performance on uncharacteristic (but structurally sound) inputs in addition to the data typically seen in training."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Can the findings of this paper be generalized to a general-purpose task?",
+    "paperId": "1805.01445",
+    "annotationId": "0a65afe0f81731a47a8c9ee3db8a1681416ed6f3"
+  },
+  {
+    "id": "dcea88698949da4a1bd00277c06df06c33f6a5ff",
+    "query": "In the paper \"The Fine Line between Linguistic Generalization and Failure in Seq2Seq-Attention Models\", Why does the proposed task a good proxy for the general-purpose sequence to sequence tasks?",
+    "type": "single",
+    "expectedAnswer": "The task is set up to mimic (albeit, in an oversimplified manner) the input-output symbol alignments and local syntactic properties that models must learn in many natural language tasks, such as translation, tagging and summarization.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "the-fine-line-between-linguistic-generalization-and-failure-in-seq2seq-attention-models.md",
+            "section": "Section 2 - Generalization in a Symbol Rewriting Task",
+            "text": "Real world NLP tasks are complex, and as such, it can be difficult to precisely define what a model should and should not learn during training. As done in previous work BIBREF8 , BIBREF9 , we ease analysis by looking at a simple formal task. The task is set up to mimic (albeit, in an oversimplified manner) the input-output symbol alignments and local syntactic properties that models must learn in many natural language tasks, such as translation, tagging and summarization."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Why does the proposed task a good proxy for the general-purpose sequence to sequence tasks?",
+    "paperId": "1805.01445",
+    "annotationId": "97da446f9dee66c70f21e751ce3d8fa954a10057"
+  },
+  {
+    "id": "9eabb54c2408dac24f00f92cf1061258c7ea2e1a",
+    "query": "In the paper \"A Corpus for Automatic Readability Assessment and Text Simplification of German\", Which information about text structure is included in the corpus?",
+    "type": "multi",
+    "expectedAnswer": "paragraphs; lines; Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-corpus-for-automatic-readability-assessment-and-text-simplification-of-german.md",
+            "section": "Section 1 - Introduction",
+            "text": "The paper at hand introduces a corpus developed for use in automatic readability assessment and automatic text simplification of German. The focus of this publication is on representing information that is valuable for these tasks but that hitherto has largely been ignored in machine learning approaches centering around simplified language, specifically, text structure (e.g., paragraphs, lines), typography (e.g., font type, font style), and image (content, position, and dimensions) information. The importance of considering such information has repeatedly been asserted theoretically BIBREF11, BIBREF12, BIBREF0. The remainder of this paper is structured as follows: Section SECREF2 presents previous corpora used for automatic readability assessment and text simplification. Section SECREF3 describes our corpus, introducing its novel aspects and presenting the primary data (Section SECREF7), the metadata (Section SECREF10), the secondary data (Section SECREF28), the profile (Section SECREF35), and the results of machine learning experiments carried out on the corpus (Section SECREF37)."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-corpus-for-automatic-readability-assessment-and-text-simplification-of-german.md",
+            "section": "Section 6 - Building a Corpus for Automatic Readability Assessment and Automatic Text Simplification of German ::: Secondary Data",
+            "text": "Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation was added as part of a textspan element in the textstructure layer"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which information about text structure is included in the corpus?",
+    "paperId": "1909.09067",
+    "annotationId": "711f1ad56049181f6dda2384816a3df8b4e1056a"
+  },
+  {
+    "id": "3d013f15796ae7fed5272183a166c45f16e24e39",
+    "query": "In the paper \"A Corpus for Automatic Readability Assessment and Text Simplification of German\", Which information about typography is included in the corpus?",
+    "type": "multi",
+    "expectedAnswer": "font type; font style; Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-corpus-for-automatic-readability-assessment-and-text-simplification-of-german.md",
+            "section": "Section 1 - Introduction",
+            "text": "The paper at hand introduces a corpus developed for use in automatic readability assessment and automatic text simplification of German. The focus of this publication is on representing information that is valuable for these tasks but that hitherto has largely been ignored in machine learning approaches centering around simplified language, specifically, text structure (e.g., paragraphs, lines), typography (e.g., font type, font style), and image (content, position, and dimensions) information. The importance of considering such information has repeatedly been asserted theoretically BIBREF11, BIBREF12, BIBREF0. The remainder of this paper is structured as follows: Section SECREF2 presents previous corpora used for automatic readability assessment and text simplification. Section SECREF3 describes our corpus, introducing its novel aspects and presenting the primary data (Section SECREF7), the metadata (Section SECREF10), the secondary data (Section SECREF28), the profile (Section SECREF35), and the results of machine learning experiments carried out on the corpus (Section SECREF37)."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-corpus-for-automatic-readability-assessment-and-text-simplification-of-german.md",
+            "section": "Section 6 - Building a Corpus for Automatic Readability Assessment and Automatic Text Simplification of German ::: Secondary Data",
+            "text": "Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page (for PDFs only) was specified as attributes to the token elements of the tokens layer (cf. Figure FIGREF34 for an example)"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which information about typography is included in the corpus?",
+    "paperId": "1909.09067",
+    "annotationId": "2aaab77dd35850fc276681cabbfbd1d5843bfdfc"
+  },
+  {
+    "id": "126ff22bfcc14a2f7e1a06a91ba7b646003e9cf0",
+    "query": "In the paper \"Context-Aware Monolingual Repair for Neural Machine Translation\", what was the baseline?",
+    "type": "single",
+    "expectedAnswer": " MT system on the data released by BIBREF11",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "context-aware-monolingual-repair-for-neural-machine-translation.md",
+            "section": "Section 6 - Experimental Setup ::: Data preprocessing",
+            "text": "We use the publicly available OpenSubtitles2018 corpus BIBREF12 for English and Russian. For a fair comparison with previous work, we train the baseline MT system on the data released by BIBREF11. Namely, our MT system is trained on 6m instances. These are sentence pairs with a relative time overlap of subtitle frames between source and target language subtitles of at least $0.9$."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what was the baseline?",
+    "paperId": "1909.01383",
+    "annotationId": "11694d2341197fd0991057d1b21ae6e6d8afe48e"
+  },
+  {
+    "id": "7e4ef0a4debc048b244b61b4f7dc2518b5b466c0",
+    "query": "In the paper \"Context-Aware Monolingual Repair for Neural Machine Translation\", what phenomena do they mention is hard to capture?",
+    "type": "single",
+    "expectedAnswer": "Four discourse phenomena - deixis, lexical cohesion, VP ellipsis, and ellipsis which affects NP inflection.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "context-aware-monolingual-repair-for-neural-machine-translation.md",
+            "section": "Section 1 - Introduction",
+            "text": "We analyze which discourse phenomena are hard to capture using monolingual data only. Using contrastive test sets for targeted evaluation of several contextual phenomena, we compare the performance of the models trained on round-trip translations and genuine document-level parallel data. Among the four phenomena in the test sets we use (deixis, lexical cohesion, VP ellipsis and ellipsis which affects NP inflection) we find VP ellipsis to be the hardest phenomenon to be captured using round-trip translations."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what phenomena do they mention is hard to capture?",
+    "paperId": "1909.01383",
+    "annotationId": "894fb4a712ec964185f9c0b322c4e8c44eae7dc9"
+  },
+  {
+    "id": "88e62ea7a4d1d2921624b8480b5c6b50cfa5ad42",
+    "query": "In the paper \"Improving Correlation with Human Judgments by Integrating Semantic Similarity with Second--Order Vectors\", What is a second order co-ocurrence matrix?",
+    "type": "single",
+    "expectedAnswer": "frequencies of the other words which occur with both of them (i.e., second order co–occurrences)",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+            "section": "Section 1 - Introduction",
+            "text": "However, despite these successes distributional methods do not perform well when data is very sparse (which is common). One possible solution is to use second–order co–occurrence vectors BIBREF10 , BIBREF11 . In this approach the similarity between two words is not strictly based on their co–occurrence frequencies, but rather on the frequencies of the other words which occur with both of them (i.e., second order co–occurrences). This approach has been shown to be successful in quantifying semantic relatedness BIBREF12 , BIBREF13 . However, while more robust in the face of sparsity, second–order methods can result in significant amounts of noise, where contextual information that is overly general is included and does not contribute to quantifying the semantic relatedness between the two concepts."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What is a second order co-ocurrence matrix?",
+    "paperId": "1609.00559",
+    "annotationId": "afe1a87fa1d1aa599e0fb80a7c153a8ac2a27fe8"
+  },
+  {
+    "id": "4dcf67b5e7bd1422e7e70c657f6eacccd8de06d3",
+    "query": "In the paper \"Improving Correlation with Human Judgments by Integrating Semantic Similarity with Second--Order Vectors\", How many humans participated?",
+    "type": "multi",
+    "expectedAnswer": "16",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+            "section": "Section 9 - Data",
+            "text": "MiniMayoSRS: The MayoSRS, developed by PakhomovPMMRC10, consists of 101 clinical term pairs whose relatedness was determined by nine medical coders and three physicians from the Mayo Clinic. The relatedness of each term pair was assessed based on a four point scale: (4.0) practically synonymous, (3.0) related, (2.0) marginally related and (1.0) unrelated. MiniMayoSRS is a subset of the MayoSRS and consists of 30 term pairs on which a higher inter–annotator agreement was achieved. The average correlation between physicians is 0.68. The average correlation between medical coders is 0.78. We evaluate our method on the mean of the physician scores, and the mean of the coders scores in this subset in the same manner as reported by PedersenPPC07."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+            "section": "Section 9 - Data",
+            "text": "UMNSRS: The University of Minnesota Semantic Relatedness Set (UMNSRS) was developed by PakhomovMALPM10, and consists of 725 clinical term pairs whose semantic similarity and relatedness was determined independently by four medical residents from the University of Minnesota Medical School. The similarity and relatedness of each term pair was annotated based on a continuous scale by having the resident touch a bar on a touch sensitive computer screen to indicate the degree of similarity or relatedness. The Intraclass Correlation Coefficient (ICC) for the reference standard tagged for similarity was 0.47, and 0.50 for relatedness. Therefore, as suggested by Pakhomov and colleagues,we use a subset of the ratings consisting of 401 pairs for the similarity set and 430 pairs for the relatedness set which each have an ICC of 0.73."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How many humans participated?",
+    "paperId": "1609.00559",
+    "annotationId": "c107047e2a6f47cd4096df8c629aa52b788179b0"
+  },
+  {
+    "id": "8b3d3953454c88bde88181897a7a2c0c8dd87e23",
+    "query": "In the paper \"Improving Correlation with Human Judgments by Integrating Semantic Similarity with Second--Order Vectors\", What embedding techniques are explored in the paper?",
+    "type": "multi",
+    "expectedAnswer": "integrated vector-res; vector-faith; Skip–gram; CBOW",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+            "section": "Section 14 - Comparison with Previous Work",
+            "text": "Table TABREF31 shows a comparison to the top correlation scores reported by each of these works on the respective datasets (or subsets) they evaluated their methods on. N refers to the number of term pairs in the dataset the authors report they evaluated their method. The table also includes our top scoring results: the integrated vector-res and vector-faith. The results show that integrating semantic similarity measures into second–order co–occurrence vectors obtains a higher or on–par correlation with human judgments as the previous works reported results with the exception of the UMNSRS rel dataset. The results reported by Pakhomov2016corpus and chiu2016how obtain a higher correlation although the results can not be directly compared because both works used different subsets of the term pairs from the UMNSRS dataset."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+            "section": "Section 14 - Comparison with Previous Work",
+            "text": "muneeb2015evalutating trained both the Skip–gram and CBOW models over the PubMed Central Open Access (PMC) corpus of approximately 1.25 million articles. They evaluated the models on a subset of the UMNSRS data, removing word pairs that did not occur in their training corpus more than ten times. chiu2016how evaluated both the the Skip–gram and CBOW models over the PMC corpus and PubMed. They also evaluated the models on a subset of the UMNSRS ignoring those words that did not appear in their training corpus. Pakhomov2016corpus trained CBOW model over three different types of corpora: clinical (clinical notes from the Fairview Health System), biomedical (PMC corpus), and general English (Wikipedia). They evaluated their method using a subset of the UMNSRS restricting to single word term pairs and removing those not found within their training corpus. sajad2015domain trained the Skip–gram model over CUIs identified by MetaMap on the OHSUMED corpus, a collection of 348,566 biomedical research articles. They evaluated the method on the complete UMNSRS, MiniMayoSRS and the MayoSRS datasets; any subset information about the dataset was not explicitly stated therefore we believe a direct comparison may be possible."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What embedding techniques are explored in the paper?",
+    "paperId": "1609.00559",
+    "annotationId": "c9efcb988a30314b1f52fd6ca3e3a74b8f85e867"
+  },
+  {
+    "id": "ff338921e34c15baf1eae0074938bf79ee65fdd2",
+    "query": "In the paper \"UNCC Biomedical Semantic Question Answering Systems. BioASQ: Task-7B, Phase-B\", What was the baseline model?",
+    "type": "single",
+    "expectedAnswer": "by answering always YES (in batch 2 and 3) ",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uncc-biomedical-semantic-question-answering-systems-bioasq-task-7b-phase-b.md",
+            "section": "Section 15 - Performance on Yes/No and List questions ::: Entailment improves Yes/No accuracy",
+            "text": "We started by answering always YES (in batch 2 and 3) to get the baseline performance. For batch 4 we used entailment. Our algorithm was very simple: Given a question we iterate through the candidate sentences and try to find any candidate sentence is contradicting the question (with confidence over 50%), if so 'No' is returned as answer, else 'Yes' is returned. In batch 4 this strategy produced better than the BioAsq baseline performance, and compared to our other systems, the use of entailment increased the performance by about 13% (macro F1 score). We used 'AllenNlp' BIBREF13 entailment library to find entailment of the candidate sentences with question."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What was the baseline model?",
+    "paperId": "2002.01984",
+    "annotationId": "3155c144cd93f2c73447bad2b751356a4e64a40c"
+  },
+  {
+    "id": "e807d347742b2799bc347c0eff19b4c270449fee",
+    "query": "In the paper \"UNCC Biomedical Semantic Question Answering Systems. BioASQ: Task-7B, Phase-B\", What dataset did they use?",
+    "type": "single",
+    "expectedAnswer": "BioASQ  dataset",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uncc-biomedical-semantic-question-answering-systems-bioasq-task-7b-phase-b.md",
+            "section": "Section 1 - Introduction",
+            "text": "BioASQ organizers provide the training and testing data. The training data consists of questions, gold standard documents, snippets, concepts, and ideal answers (which we did not use in this paper, but we used last year BIBREF2). The test data is split between phases A and B. The Phase A dataset consists of the questions, unique ids, question types. The Phase B dataset consists of the questions, golden standard documents, snippets, unique ids and question types. Exact answers for factoid type questions are evaluated using strict accuracy (the top answer), lenient accuracy (the top 5 answers), and MRR (Mean Reciprocal Rank) which takes into account the ranks of returned answers. Answers for the list type question are evaluated using precision, recall, and F-measure."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What dataset did they use?",
+    "paperId": "2002.01984",
+    "annotationId": "1d1c363a451be0c5d94cc85ec253a8232218a9f7"
+  },
+  {
+    "id": "31b92c03d5b9be96abcc1d588d10651703aff716",
+    "query": "In the paper \"UNCC Biomedical Semantic Question Answering Systems. BioASQ: Task-7B, Phase-B\", What was their highest recall score?",
+    "type": "single",
+    "expectedAnswer": "0.7033",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uncc-biomedical-semantic-question-answering-systems-bioasq-task-7b-phase-b.md",
+            "section": "Section 16 - Performance on Yes/No and List questions ::: For List-type the URLs have negative impact",
+            "text": "Overall, we followed the similar strategy that's been followed for Factoid Question Answering task. We started our experiment with batch 2, where we submitted 20 best answers (with context from snippets). Starting with batch 3, we performed post processing: once models generate answer predictions (n-best predictions), we do post-processing on the predicted answers. In test batch 4, our system (called FACTOIDS) achieved highest recall score of ‘0.7033’ but low precision of 0.1119, leaving open the question of how could we have better balanced the two measures."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What was their highest recall score?",
+    "paperId": "2002.01984",
+    "annotationId": "0b3e74772a78a9e240889088122b6e946c2e3f4d"
+  },
+  {
+    "id": "9ec1f88ceec84a10dc070ba70e90a792fba8ce71",
+    "query": "In the paper \"UNCC Biomedical Semantic Question Answering Systems. BioASQ: Task-7B, Phase-B\", What was their highest MRR score?",
+    "type": "single",
+    "expectedAnswer": "0.6103",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uncc-biomedical-semantic-question-answering-systems-bioasq-task-7b-phase-b.md",
+            "section": "Section 2 - Related Work ::: BioAsq",
+            "text": "Sharma et al. BIBREF3 describe a system with two stage process for factoid and list type question answering. Their system extracts relevant entities and then runs supervised classifier to rank the entities. Wiese et al. BIBREF4 propose neural network based model for Factoid and List-type question answering task. The model is based on Fast QA and predicts the answer span in the passage for a given question. The model is trained on SQuAD data set and fine tuned on the BioASQ data. Dimitriadis et al. BIBREF5 proposed two stage process for Factoid question answering task. Their system uses general purpose tools such as Metamap, BeCas to identify candidate sentences. These candidate sentences are represented in the form of features, and are then ranked by the binary classifier. Classifier is trained on candidate sentences extracted from relevant questions, snippets and correct answers from BioASQ challenge. For factoid question answering task highest ‘MRR’ achieved in the 6th edition of BioASQ competition is ‘0.4325’. Our system is a neural network model based on contextual word embeddings BIBREF1 and achieved a ‘MRR’ score ‘0.6103’ in one of the test batches for Factoid Question Answering task."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What was their highest MRR score?",
+    "paperId": "2002.01984",
+    "annotationId": "efc0c304e8523ba0c012edeb37942e0fd58975f7"
+  }
+]

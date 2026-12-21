@@ -1,0 +1,1259 @@
+[
+  {
+    "id": "ed15a593d64a5ba58f63c021ae9fd8f50051a667",
+    "query": "In the paper \"Insertion-Deletion Transformer\", Is this model trained in unsuperized manner?",
+    "type": "multi",
+    "expectedAnswer": "No",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 6 - Experiments ::: Learning Caesar's Cipher",
+            "text": "The shifted alphabetic sequence task should be trivial to solve for a powerful sequence to sequence model implemented with Transformers. The next translation task we teach the model is Caesar's cipher. This is an old encryption method, in which each letter in the source sequence is replaced by a letter some fixed number of positions down the alphabet. The sequences do not need to be in alphabetic order, meaning the diversity of input sequences will be much larger than with the previous task. We again sample a $\\text{min}_n <= n < \\text{max}_n$, where $\\text{min}_n = 3$ and $\\text{max}_n = 25$ this time. We shift each letter in the source sequence by $\\text{max}_n = 25$. If the sampled $n$ is 5, we randomly sample 5 letters from the alphabet and shift each letter in the target to the left by one character we get the following example:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 6 - Experiments ::: Learning Caesar's Cipher",
+            "text": "Source $ h\\ k\\ b\\ e\\ t $"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 6 - Experiments ::: Learning Caesar's Cipher",
+            "text": "Target $ g\\ j\\ a\\ d\\ s $"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 5 - Experiments ::: Learning shifted alphabetic sequences",
+            "text": "The first task we train the insertion-deletion model on is shifting alphabetic sequences. For generation of data we sample a sequence length $\\text{min}_n <= n < \\text{max}_n$ from a uniform distribution where $\\text{min}_n = 3$ and $\\text{max}_n = 10$. We then uniformly sample the starting token and finish the alphabetic sequence until it has length $n$. For a sampled $n = 5$ and starting letter $\\text{c}$, shifting each letter by $\\text{max}_n$ to ensure the source and target have no overlapping sequence, here is one example sequence:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 5 - Experiments ::: Learning shifted alphabetic sequences",
+            "text": "Source $ c\\ d\\ e\\ f\\ g $"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 5 - Experiments ::: Learning shifted alphabetic sequences",
+            "text": "Target $ m\\ n\\ o\\ p\\ q $"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Is this model trained in unsuperized manner?",
+    "paperId": "2001.05540",
+    "annotationId": "3abf3b8fd8647ab9bb506667148bd49ab35bab78"
+  },
+  {
+    "id": "e86fb784011de5fda6ff8ccbe4ee4deadd7ee7d6",
+    "query": "In the paper \"Insertion-Deletion Transformer\", How much is BELU score difference between proposed approach and insertion-only method?",
+    "type": "single",
+    "expectedAnswer": " deletion model again increases the BLEU score over just the insertion model, by around 2 BLEU points",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "insertion-deletion-transformer.md",
+            "section": "Section 6 - Experiments ::: Learning Caesar's Cipher",
+            "text": "We generate 100k examples to train on, and evaluate on 1000 held-out examples. We train our models for 200k steps, batch size of 32 and perform no model selection. The table below shows that the deletion model again increases the BLEU score over just the insertion model, by around 2 BLEU points."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How much is BELU score difference between proposed approach and insertion-only method?",
+    "paperId": "2001.05540",
+    "annotationId": "1ee72bb5989357c06f802f997a74b29773b438ff"
+  },
+  {
+    "id": "d418bf6595b1b51a114f28ac8a6909c278838aeb",
+    "query": "In the paper \"Incremental Improvement of a Question Answering System by Re-ranking Answer Candidates using Machine Learning\", What QA system was used in this work?",
+    "type": "single",
+    "expectedAnswer": "We implement our question answering system using state-of-the-art open source components. ",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "incremental-improvement-of-a-question-answering-system-by-re-ranking-answer-candidates-using-machine-learning.md",
+            "section": "Section 3 - Question Answering System",
+            "text": "We implement our question answering system using state-of-the-art open source components. Our pipeline is based on the Rasa natural language understanding (NLU) framework BIBREF21 which offers two standard pipelines for text classification: spacy_sklearn and tensorflow_embedding. The main difference is that spacy_sklearn uses Spacy for feature extraction with pre-trained word embedding models and Scikit-learn BIBREF22 for text classification. In contrast, the tensorflow_embedding pipeline trains custom word embeddings for text similarity estimation using TensorFlow BIBREF23 as machine learning backend. Figure FIGREF5 shows the general structure of both pipelines. We train QA models using both pipelines with the pre-defined set of hyper-parameters. For tensorflow_embedding, we additionally monitor changes in system performance using different epoch configurations. Further, we compare the performances of pipelines with or without a spellchecker and investigate whether model training benefits from additional user examples by training models with the three different versions of our training corpus including no additional samples (kw), samples from 1 user (kw+1u) or samples from 2 users (kw+2u) (see section Corpora). All training conditions are summarized in Table TABREF4 . Next, we describe the implementation details of our QA system as shown in Figure FIGREF5 : the spellchecker module, the subsequent pre-processing and feature encoding, and the text classification. We include descriptions for both pipelines."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What QA system was used in this work?",
+    "paperId": "1908.10149",
+    "annotationId": "3b56f7ff79d47fef670c80334173df7d115ba9f0"
+  },
+  {
+    "id": "6d6b0628d8a942c57d7af1447a563021be79bc64",
+    "query": "In the paper \"Incremental Improvement of a Question Answering System by Re-ranking Answer Candidates using Machine Learning\", Is the re-ranking approach described in this paper a transductive learning technique?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "incremental-improvement-of-a-question-answering-system-by-re-ranking-answer-candidates-using-machine-learning.md",
+            "section": "Section 4 - Corpora",
+            "text": "The performance of the implemented QA system and of our re-ranking approach is assessed using a separate test corpus. It includes 3084 real user requests from a chat-log of T-Mobile Austria, which are assigned to suitable answers from the training corpus (at most three). The assignment was performed manually by domain experts of the wireless network provider. We use this corpus for estimating the baseline performance of the QA pipeline using different pipeline configurations and different versions of the training corpus. In addition, we use the corpus for evaluating our re-ranking approach per cross-validation: we regard the expert annotations as offline human feedback. The queries in this corpus contain a lot of spelling mistakes. We address this in our QA pipeline generation by implementing a custom spell-checking component."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Is the re-ranking approach described in this paper a transductive learning technique?",
+    "paperId": "1908.10149",
+    "annotationId": "299fccad1c2e6eb46f2e1533db466061bb1a190f"
+  },
+  {
+    "id": "b21245212244ad7adf7d321420f2239a0f0fe56b",
+    "query": "In the paper \"Incremental Improvement of a Question Answering System by Re-ranking Answer Candidates using Machine Learning\", How big is the test set used for evaluating the proposed re-ranking approach?",
+    "type": "single",
+    "expectedAnswer": "3084 real user requests  assigned to suitable answers from the training corpus.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "incremental-improvement-of-a-question-answering-system-by-re-ranking-answer-candidates-using-machine-learning.md",
+            "section": "Section 4 - Corpora",
+            "text": "The performance of the implemented QA system and of our re-ranking approach is assessed using a separate test corpus. It includes 3084 real user requests from a chat-log of T-Mobile Austria, which are assigned to suitable answers from the training corpus (at most three). The assignment was performed manually by domain experts of the wireless network provider. We use this corpus for estimating the baseline performance of the QA pipeline using different pipeline configurations and different versions of the training corpus. In addition, we use the corpus for evaluating our re-ranking approach per cross-validation: we regard the expert annotations as offline human feedback. The queries in this corpus contain a lot of spelling mistakes. We address this in our QA pipeline generation by implementing a custom spell-checking component."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How big is the test set used for evaluating the proposed re-ranking approach?",
+    "paperId": "1908.10149",
+    "annotationId": "5124d5e44003be034475233d6df7f4e10b24b48f"
+  },
+  {
+    "id": "2b75df325c98b761faf2fecf6e71ac7366eb15ea",
+    "query": "In the paper \"A Joint Model for Word Embedding and Word Morphology\", Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?",
+    "type": "multi",
+    "expectedAnswer": "They did not report results for English but expect that morphologically complex languages will perform better.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-joint-model-for-word-embedding-and-word-morphology.md",
+            "section": "Section 11 - Discussion",
+            "text": "We only report results for English. However, English is a morphologically impoverished language, with little inflection and relatively few productive patterns of derivation. Our morphology test set reflects this, with over half the words consisting of a simple morpheme, and over 90% having at most 2 morphemes."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-joint-model-for-word-embedding-and-word-morphology.md",
+            "section": "Section 11 - Discussion",
+            "text": "This is unfortunate for our model, as it performs better on words with richer morphology. It gives consistently more accurate morphological analyses for these words compared to standard baselines, and matches word-level models for semantic similarity on rare words with rich morphology. In addition, it seems to learn morphosyntactic features to help solve the syntactic analogy task. Most of all, it is language-agnostic, and easy to port across different languages. We thus expect our model to perform even better for languages with a richer morphology than English, such as Turkish and German."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Is there a difference between the model's performance for morphologically impoverished and morphologically complex languages?",
+    "paperId": "1606.02601",
+    "annotationId": "17d6e12f71e32614d5e4857d2e5e302a114b362b"
+  },
+  {
+    "id": "649e77ac2ecce42ab2efa821882675b5a0c993cb",
+    "query": "In the paper \"A Joint Model for Word Embedding and Word Morphology\", What languages do they apply the model to?",
+    "type": "single",
+    "expectedAnswer": "English",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-joint-model-for-word-embedding-and-word-morphology.md",
+            "section": "Section 11 - Discussion",
+            "text": "We only report results for English. However, English is a morphologically impoverished language, with little inflection and relatively few productive patterns of derivation. Our morphology test set reflects this, with over half the words consisting of a simple morpheme, and over 90% having at most 2 morphemes."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What languages do they apply the model to?",
+    "paperId": "1606.02601",
+    "annotationId": "3b4ed4c52f56cc64b9627614abee058e07188bba"
+  },
+  {
+    "id": "0bc305d6b90f77f835bc4c904b22a4be07f963b2",
+    "query": "In the paper \"A Joint Model for Word Embedding and Word Morphology\", How are the embeddings evaluated in the human judgement comparison?",
+    "type": "single",
+    "expectedAnswer": "human annotators are asked to judge how similar two words are on a fixed scale. Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's $\\rho $ ) between model judgments and human judgments",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-joint-model-for-word-embedding-and-word-morphology.md",
+            "section": "Section 9 - Capturing semantic similarity",
+            "text": "Next, we tested our model similarity scores against human similarity judgments. For these datasets, human annotators are asked to judge how similar two words are on a fixed scale. Model word vectors are evaluated based on ranking the word pairs according to their cosine similarity, and then measuring the correlation (using Spearman's $\\rho $ ) between model judgments and human judgments BIBREF20 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How are the embeddings evaluated in the human judgement comparison?",
+    "paperId": "1606.02601",
+    "annotationId": "4d72f7e46df49a5210f7105875751b9a2041d275"
+  },
+  {
+    "id": "5f25b57a1765682331e90a46c592a4cea9e3a336",
+    "query": "In the paper \"Advances in Online Audio-Visual Meeting Transcription\", Are face tracking, identification, localization etc multimodal inputs in some ML model or system is programmed by hand?",
+    "type": "multi",
+    "expectedAnswer": "Input in ML model",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "advances-in-online-audio-visual-meeting-transcription.md",
+            "section": "Section 1 - Introduction",
+            "text": "Audio-visual speaker diarization: Speaker diarization, a process of segmenting input audio and assigning speaker labels to the individual segments, can benefit from a camera signal. The phenomenal improvements that have been made to face detection and identification algorithms by convolutional neural networks (CNNs) BIBREF29, BIBREF30, BIBREF31 make the camera signal very appealing for speaker diarization. While much prior work assumes the batch processing scenario where the entire meeting recording can be processed multiple times, several studies deal with online processing BIBREF32, BIBREF33, BIBREF34, BIBREF35. However, no previous studies comprehensively address the challenges that one might encounter in real meetings. BIBREF32, BIBREF33 do not cope with speech overlaps. While the methods proposed in BIBREF34, BIBREF35 address the overlap issue, they rely solely on spatial cues and thus are not applicable when multiple speakers sit side by side."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "advances-in-online-audio-visual-meeting-transcription.md",
+            "section": "Section 5 - Speaker Diarization",
+            "text": "$A$ and $V$ are the audio and video signals, respectively. $M$ is the set of the TF masks of the current CSS channel within the input segment. The speaker ID inventory, $\\mathcal {H}$, consists of the invited speaker names (e.g., `Alice' or `Bob') and anonymous `guest' IDs produced by the vision module (e.g., `Speaker1' or `Speaker2'). In what follows, we propose a model for combining face tracking, face identification, speaker identification, SSL, and the TF masks generated by the preceding CSS module to calculate the speaker ID posterior probability of equation (DISPLAY_FORM5). The integration of these complementary cues would make speaker attribution robust to real world challenges, including speech overlaps, speaker co-location, and the presence of guest speakers."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Are face tracking, identification, localization etc multimodal inputs in some ML model or system is programmed by hand?",
+    "paperId": "1912.04979",
+    "annotationId": "d9d930ea80bc9a6c7eb47a6063e7d9aab519590b"
+  },
+  {
+    "id": "2ba2ff6c21a16bd295b07af1ef635b3b4c5bd17e",
+    "query": "In the paper \"Advances in Online Audio-Visual Meeting Transcription\", What are baselines used?",
+    "type": "single",
+    "expectedAnswer": "A diarization system using only face identification and SSL",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "advances-in-online-audio-visual-meeting-transcription.md",
+            "section": "Section 9 - Experimental Results",
+            "text": "Table TABREF22 shows SA-WERs for two different diarization configurations and two different experiment setups. In the first setup, we assumed all attendees were invited to the meetings and therefore their face and voice signatures were available in advance. In the second setup, we used precomputed face and voice signatures for 50% of the attendees and the other speakers were treated as `guests'. A diarization system using only face identification and SSL may be regarded as a baseline as this approach was widely used in previous audio-visual diarization studies BIBREF33, BIBREF34, BIBREF35. The results show that the use of speaker identification substantially improved the speaker attribution accuracy. The SA-WERs were improved by 11.6% and 6.0% when the invited/guest ratios were 100/0 and 50/50, respectively. The small differences between the SA-WERs from Table TABREF22 and the WER from Table TABREF22 indicate very accurate speaker attribution."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are baselines used?",
+    "paperId": "1912.04979",
+    "annotationId": "24a37dcad8ba3ab540f78b26c0141000caf1dc96"
+  },
+  {
+    "id": "620b6c410a055295d137511d3c99207a47c03b5e",
+    "query": "In the paper \"Rethinking Attribute Representation and Injection for Sentiment Classification\", How significant are the improvements over previous approaches?",
+    "type": "single",
+    "expectedAnswer": "with performance increases of 2.4%, 1.3%, and 1.6% on IMDB, Yelp 2013, and Yelp 2014, respectively",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "rethinking-attribute-representation-and-injection-for-sentiment-classification.md",
+            "section": "Section 16 - Experiments ::: Sentiment Classification ::: Comparisons with models in the literature",
+            "text": "Notice that most of these models, especially the later ones, use the bias-attention method to represent and inject attributes, but also employ a more complex model architecture to enjoy a boost in performance. Results are summarized in Table TABREF33. On all three datasets, our best results outperform all previous models based on accuracy and RMSE. Among our four models, CHIM-embedding performs the best in terms of accuracy, with performance increases of 2.4%, 1.3%, and 1.6% on IMDB, Yelp 2013, and Yelp 2014, respectively. CHIM-classifier performs the best in terms of RMSE, outperforming all other models on both Yelp 2013 and 2014 datasets. Among our models, CHIM-attention mechanism performs the worst, which shows similar results to our previous experiment (see Figure FIGREF25). We emphasize that our models use a simple BiLSTM as base model, and extensions to the base model (e.g., using multiple hierarchical LSTMs as in BIBREF21), as well as to other aspects (e.g., consideration of cold-start entities as in BIBREF9), are orthogonal to our proposed attribute representation and injection method. Thus, we expect a further increase in performance when these extensions are done."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How significant are the improvements over previous approaches?",
+    "paperId": "1908.09590",
+    "annotationId": "b2626fd453b809bc401dd0d2a1496215f5ab25cd"
+  },
+  {
+    "id": "e459760879f662b2205cbdc0f5396dbfe41323ae",
+    "query": "In the paper \"Rethinking Attribute Representation and Injection for Sentiment Classification\", Which other tasks are evaluated?",
+    "type": "single",
+    "expectedAnswer": "product category classification and review headline generation",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "rethinking-attribute-representation-and-injection-for-sentiment-classification.md",
+            "section": "Section 1 - Introduction",
+            "text": "The results of our experiments can be summarized in three statements. First, our preliminary experiments show that doing bias-based attribute representation and attention-based injection is not an effective method to incorporate user and product information in sentiment classification models. Second, despite using only a simple BiLSTM with attention classifier, we significantly outperform previous state-of-the-art models that use more complicated architectures (e.g., models that use hierarchical models, external memory networks, etc.). Finally, we show that these attribute representations transfer well to other tasks such as product category classification and review headline generation."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which other tasks are evaluated?",
+    "paperId": "1908.09590",
+    "annotationId": "0ef98bd1d311461934e57833ee4e6b4298937df9"
+  },
+  {
+    "id": "468eb961215a554ace8088fa9097a7ad239f2d71",
+    "query": "In the paper \"Recommendation Chart of Domains for Cross-Domain Sentiment Analysis:Findings of A 20 Domain Study\", What datasets are available for CDSA task?",
+    "type": "single",
+    "expectedAnswer": "DRANZIERA benchmark dataset",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "recommendation-chart-of-domains-for-cross-domain-sentiment-analysis-findings-of-a-20-domain-study.md",
+            "section": "Section 3 - Sentiment Classifier",
+            "text": "The core of this work is a sentiment classifier for different domains. We use the DRANZIERA benchmark dataset BIBREF9, which consists of Amazon reviews from 20 domains such as automatives, baby products, beauty products, etc. The detailed list can be seen in Table 1. To ensure that the datasets are balanced across all domains, we randomly select 5000 positive and 5000 negative reviews from each domain. The length of the reviews ranges from 5 words to 1654 words across all domains, with an average length ranging from 71 words to 125 words per domain. We point the reader to the original paper for detailed dataset statistics."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What datasets are available for CDSA task?",
+    "paperId": "2004.04478",
+    "annotationId": "076567bb5ea418470cf53d839bfa67475c2ad28a"
+  },
+  {
+    "id": "57d07d2b509c5860880583efe2ed4c5620a96747",
+    "query": "In the paper \"Recommendation Chart of Domains for Cross-Domain Sentiment Analysis:Findings of A 20 Domain Study\", What two novel metrics proposed?",
+    "type": "single",
+    "expectedAnswer": "ULM4; ULM5",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "recommendation-chart-of-domains-for-cross-domain-sentiment-analysis-findings-of-a-20-domain-study.md",
+            "section": "Section 14 - Similarity Metrics ::: Metrics: Unlabelled Data ::: ULM4 and ULM5: FastText",
+            "text": "We devise two different metrics out of FastText models to calculate the similarity between domain-pairs. In the first metric (ULM4), we compute the Angular Similarity between the word vectors for all the common adjectives, and for each domain pair just like Word2Vec and GloVe. Overall, similarity for a domain pair is calculated using equation (DISPLAY_FORM29). As an additional metric (ULM5), we extract sentence vectors for reviews and follow a procedure similar to Doc2Vec. SentiWordnet is used to filter out train and test data using the same threshold window of $\\pm 0.01$."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What two novel metrics proposed?",
+    "paperId": "2004.04478",
+    "annotationId": "a0e0dc3441f122459f4ba6a310d56881edcb3843"
+  },
+  {
+    "id": "7dca806426058d59f4a9a4873e9219d65aea0987",
+    "query": "In the paper \"Recommendation Chart of Domains for Cross-Domain Sentiment Analysis:Findings of A 20 Domain Study\", What 20 domains are available for selection of source domain?",
+    "type": "single",
+    "expectedAnswer": "Amazon Instant Video\nAutomotive\nBaby\nBeauty\nBooks\nClothing Accessories\nElectronics\nHealth\nHome Kitchen\nMovies TV\nMusic\nOffice Products\nPatio\nPet Supplies\nShoes\nSoftware\nSports Outdoors\nTools Home Improvement\nToys Games\nVideo Games",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "recommendation-chart-of-domains-for-cross-domain-sentiment-analysis-findings-of-a-20-domain-study.md",
+            "section": "Section 17 - Results",
+            "text": "Table TABREF31 shows the average CDSA accuracy degradation in each domain when it is selected as the source domain, and the rest of the domains are selected as the target domain. We also show in-domain sentiment analysis accuracy, the best source domain (on which CDSA classifier is trained), and the best target domain (on which CDSA classifier is tested) in the table. D15 suffers from the maximum average accuracy degradation, and D18 performs the best with least average accuracy degradation, which is also supported by its number of appearances i.e., 4, as the best source domain in the table. As for the best target domain, D9 appears the maximum number of times."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What 20 domains are available for selection of source domain?",
+    "paperId": "2004.04478",
+    "annotationId": "e942d7704d67f47525ca48330e3696602bd51d87"
+  },
+  {
+    "id": "863b3f29f8c59f224b4cbdb5f1097b45a25f1d88",
+    "query": "In the paper \"Asymmetrical Hierarchical Networks with Attentive Interactions for Interpretable Review-Based Recommendation\", What kind of baseline model do they compare against?",
+    "type": "single",
+    "expectedAnswer": "Factorization Machines (FM) BIBREF5, SVD BIBREF0, Probabilistic Matrix Factorization (PMF) BIBREF24, Nonnegative Matrix Factorization (NMF) BIBREF25, DeepCoNN BIBREF1, D-ATT BIBREF3, MPCN BIBREF17, and HUITA BIBREF16",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "asymmetrical-hierarchical-networks-with-attentive-interactions-for-interpretable-review-based-recommendation.md",
+            "section": "Section 14 - Experiments ::: Compared Methods",
+            "text": "We compare our model with both conventional approaches and state-of-the-art approaches, including Factorization Machines (FM) BIBREF5, SVD BIBREF0, Probabilistic Matrix Factorization (PMF) BIBREF24, Nonnegative Matrix Factorization (NMF) BIBREF25, DeepCoNN BIBREF1, D-ATT BIBREF3, MPCN BIBREF17, and HUITA BIBREF16."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What kind of baseline model do they compare against?",
+    "paperId": "2001.04346",
+    "annotationId": "273f93ca46ab4ed3f7128c5f193e546007da4eeb"
+  },
+  {
+    "id": "e4cbfabf4509ae0f476f950c1079714a9cd3814e",
+    "query": "In the paper \"Asymmetrical Hierarchical Networks with Attentive Interactions for Interpretable Review-Based Recommendation\", Do they analyze which types of sentences/reviews are useful or not?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "asymmetrical-hierarchical-networks-with-attentive-interactions-for-interpretable-review-based-recommendation.md",
+            "section": "Section 1 - Introduction",
+            "text": "To address the above challenges, in this paper, we propose an Asymmetrical Hierarchical Network with Attentive Interactions (AHN) for recommendation. AHN progressively aggregates salient sentences to induce review representations, and aggregates pertinent reviews to induce user and item representations. AHN is particularly characterized by its asymmetric attentive modules to flexibly distinguish the learning of user embeddings as opposed to item embeddings. For items, several attention layers are invoked to highlight sentences and reviews that contain rich aspect and sentiment information. For users, we designed an interaction-based co-attentive mechanism to dynamically select a homogeneous subset of contents related to the current target item. In this manner, AHN hierarchically induces embeddings for user–item pairs reflecting the most useful knowledge for personalized recommendation. In summary, our contributions are"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do they analyze which types of sentences/reviews are useful or not?",
+    "paperId": "2001.04346",
+    "annotationId": "152fe17c9ac2cd66a9b5a8797e7ae2f5538f34de"
+  },
+  {
+    "id": "7a84fed904acc1e0380deb6e5a2e1daacfb5907a",
+    "query": "In the paper \"Asymmetrical Hierarchical Networks with Attentive Interactions for Interpretable Review-Based Recommendation\", Which set of datasets do they use?",
+    "type": "single",
+    "expectedAnswer": "9 Amazon product review datasets for 9 different domains; large-scale Yelp challenge dataset on restaurant reviews",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "asymmetrical-hierarchical-networks-with-attentive-interactions-for-interpretable-review-based-recommendation.md",
+            "section": "Section 13 - Experiments ::: Datasets",
+            "text": "We conducted experiments on 10 different datasets, including 9 Amazon product review datasets for 9 different domains, and the large-scale Yelp challenge dataset on restaurant reviews. Table TABREF30 summarizes the domains and statistics for these datasets. Across all datasets, we follow the existing work BIBREF3, BIBREF17 to perform preprocessing to ensure they are in a $t$-core fashion, i.e., the datasets only include users and items that have at least $t$ reviews. In our experiments, we evaluate the two cases of $t=5$ and $t=10$. For the Yelp dataset, we follow BIBREF3 to focus on restaurants in the AZ metropolitan area. For each dataset, we randomly split the user–item pairs into $80\\%$ training set, $10\\%$ validation set, and $10\\%$ testing set. When learning the representations for users and items, we only use their reviews from the training set, and none from the validation and testing sets. This ensures a practical scenario where we cannot include any future reviews into a user's (item's) history for model training."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which set of datasets do they use?",
+    "paperId": "2001.04346",
+    "annotationId": "82c6850d76d329cb31b0ed20b56ad9d31569cb78"
+  },
+  {
+    "id": "9863f5765ba70f7ff336a580346ef70205abbbd8",
+    "query": "In the paper \"A Question Answering Approach to Emotion Cause Extraction\", what were the baselines?",
+    "type": "multi",
+    "expectedAnswer": "RB (Rule based method); CB (Common-sense based method); RB+CB+ML (Machine learning method trained from rule-based features and facts from a common-sense knowledge base); SVM; Word2vec; Multi-kernel; CNN; Memnet",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "We compare with the following baseline methods:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "RB (Rule based method): The rule based method proposed in BIBREF33 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "CB (Common-sense based method): This is the knowledge based method proposed by BIBREF34 . We use the Chinese Emotion Cognition Lexicon BIBREF35 as the common-sense knowledge base. The lexicon contains more than 5,000 kinds of emotion stimulation and their corresponding reflection words."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "RB+CB+ML (Machine learning method trained from rule-based features and facts from a common-sense knowledge base): This methods was previously proposed for emotion cause classification in BIBREF36 . It takes rules and facts in a knowledge base as features for classifier training. We train a SVM using features extracted from the rules defined in BIBREF33 and the Chinese Emotion Cognition Lexicon BIBREF35 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "SVM: This is a SVM classifier using the unigram, bigram and trigram features. It is a baseline previously used in BIBREF24 , BIBREF31"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "Word2vec: This is a SVM classifier using word representations learned by Word2vec BIBREF32 as features."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "Multi-kernel: This is the state-of-the-art method using the multi-kernel method BIBREF31 to identify the emotion cause. We use the best performance reported in their paper."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "CNN: The convolutional neural network for sentence classification BIBREF5 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 9 - Evaluation and Comparison",
+            "text": "Memnet: The deep memory network described in Section SECREF3 . Word embeddings are pre-trained by skip-grams. The number of hops is set to 3."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what were the baselines?",
+    "paperId": "1708.05482",
+    "annotationId": "317f81267d7147028eb81378003fb9865f1200c6"
+  },
+  {
+    "id": "ced63053eb631c78a4ddd8c85ec0f3323a631a54",
+    "query": "In the paper \"A Question Answering Approach to Emotion Cause Extraction\", what emotion cause dataset was used?",
+    "type": "single",
+    "expectedAnswer": "simplified Chinese emotion cause corpus BIBREF31",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 8 - Experimental Setup and Dataset",
+            "text": "We conduct experiments on a simplified Chinese emotion cause corpus BIBREF31 , the only publicly available dataset on this task to the best of our knowledge. The corpus contains 2,105 documents from SINA city news. Each document has only one emotion word and one or more emotion causes. The documents are segmented into clauses manually. The main task is to identify which clause contains the emotion cause."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what emotion cause dataset was used?",
+    "paperId": "1708.05482",
+    "annotationId": "0c78953c4b1b021c21b0280503e931e36688271b"
+  },
+  {
+    "id": "f13a5b6a67a9b10fde68e8b33792879b8146102c",
+    "query": "In the paper \"A Question Answering Approach to Emotion Cause Extraction\", what lexical features are extracted?",
+    "type": "single",
+    "expectedAnswer": "the distance between a clause and an emotion words",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 5 - Memory Network",
+            "text": "Usually, INLINEFORM0 is a INLINEFORM1 weight matrix and INLINEFORM2 is the transposition. Since the answer in our task is a simple “yes” or “no”, we use a INLINEFORM3 matrix for INLINEFORM4 . As the distance between a clause and an emotion words is a very important feature according to BIBREF31 , we simply add this distance into the softmax function as an additional feature in our work."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what lexical features are extracted?",
+    "paperId": "1708.05482",
+    "annotationId": "2bb38dcfab0dcc2f7541a334a2ad84ee34b272fb"
+  },
+  {
+    "id": "67c16ba64fe27838b1034d15194c07a9c98cdebe",
+    "query": "In the paper \"A Question Answering Approach to Emotion Cause Extraction\", what word level sequences features are extracted?",
+    "type": "multi",
+    "expectedAnswer": "Concatenation of three prediction output vectors",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 6 - Convolutional Multiple-Slot Deep Memory Network",
+            "text": "Note that we obtain the attention for each position rather than each word. It means that the corresponding attention for the INLINEFORM0 -th word in the previous convolutional slot should be INLINEFORM1 . Hence, there are three prediction output vectors, namely, INLINEFORM2 , INLINEFORM3 , INLINEFORM4 : DISPLAYFORM0"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 6 - Convolutional Multiple-Slot Deep Memory Network",
+            "text": "At last, we concatenate the three vectors as INLINEFORM0 for the prediction by a softmax function: DISPLAYFORM0"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+            "section": "Section 6 - Convolutional Multiple-Slot Deep Memory Network",
+            "text": "Here, the size of INLINEFORM0 is INLINEFORM1 . Since the prediction vector is a concatenation of three outputs. We implement a concatenation operation rather than averaging or other operations because the parameters in different memory slots can be updated [id=lq]respectively in this way by back propagation. The concatenation of three output vectors forms a sequence-level feature which can be used in the training. Such a feature is important especially [id=lq]when the size of annotated training data is small."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what word level sequences features are extracted?",
+    "paperId": "1708.05482",
+    "annotationId": "078b8c6aad06ca5f4870a54e3949bae011d9f6e5"
+  },
+  {
+    "id": "a786cceba4372f6041187c426432853eda03dca6",
+    "query": "In the paper \"Predicting the Role of Political Trolls in Social Media\", What is the state-of-the-art?",
+    "type": "single",
+    "expectedAnswer": "BIBREF2, who predict the roles of the Russian trolls on Twitter by leveraging social theory and Actor-Network Theory approaches",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+            "section": "Section 3 - Related Work ::: Understanding the Role of Political Trolls",
+            "text": "None of the above work has focused on understanding the role of political trolls. The only closely relevant work is that of BIBREF2, who predict the roles of the Russian trolls on Twitter by leveraging social theory and Actor-Network Theory approaches. They characterize trolls using the digital traces they leave behind, which is modeled using a time-sensitive semantic edit distance."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What is the state-of-the-art?",
+    "paperId": "1910.02001",
+    "annotationId": "278648852d446aca5fae82b806ee2599935568be"
+  },
+  {
+    "id": "a837dcbd339e27a974e28944178c790a5b0b37c0",
+    "query": "In the paper \"Predicting the Role of Political Trolls in Social Media\", How large is the dataset?",
+    "type": "single",
+    "expectedAnswer": "2973371 tweets by 2848 Twitter users",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+            "section": "Section 14 - Data ::: IRA Russian Troll Tweets",
+            "text": "Our main dataset contains 2973371 tweets by 2848 Twitter users, which the US House Intelligence Committee has linked to the Russian Internet Research Agency (IRA). The data was collected and published by BIBREF0, and then made available online. The time span covers the period from February 2012 to May 2018."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How large is the dataset?",
+    "paperId": "1910.02001",
+    "annotationId": "5f0741ce7b1c46dd77682b980f1f8a9b00b3befb"
+  },
+  {
+    "id": "c135e1f8ecaf7965f6a6d3e30b537eb37ad74230",
+    "query": "In the paper \"Predicting the Role of Political Trolls in Social Media\", How are labels for trolls obtained?",
+    "type": "multi",
+    "expectedAnswer": "the ground truth labels for the troll users are available; we leverage more persistent entities and their labels: news media. We assume a learning scenario with distant supervision where labels for news media are available. By combining these labels with a citation graph from the troll accounts to news media, we can infer the final labeling on the accounts themselves",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+            "section": "Section 1 - Introduction",
+            "text": "We consider two possible scenarios. The first, prototypical ML scenario is supervised learning, where we want to learn a function from users to categories {left, right, news feed}, and the ground truth labels for the troll users are available. This scenario has been considered previously in the literature by BIBREF2. Unfortunately, a solution for such a scenario is not directly applicable to a real-world use case. Suppose a new troll farm trying to sway the upcoming European or US elections has just been discovered. While the identities of the accounts might be available, the labels to learn from would not be present. Thus, any supervised machine learning approach would fall short of being a fully automated solution to our initial problem."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+            "section": "Section 1 - Introduction",
+            "text": "A more realistic scenario assumes that labels for troll accounts are not available. In this case, we need to use some external information in order to learn a labeling function. Indeed, we leverage more persistent entities and their labels: news media. We assume a learning scenario with distant supervision where labels for news media are available. By combining these labels with a citation graph from the troll accounts to news media, we can infer the final labeling on the accounts themselves without any need for manual labeling."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How are labels for trolls obtained?",
+    "paperId": "1910.02001",
+    "annotationId": "5bf39b1b43d3e124a0fec9b959db09e5b07c6f2b"
+  },
+  {
+    "id": "16a10c1681dc5a399b6d34b4eed7bb1fef816dd0",
+    "query": "In the paper \"Predicting the Role of Political Trolls in Social Media\", Do they only look at tweets?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+            "section": "Section 14 - Data ::: IRA Russian Troll Tweets",
+            "text": "Our main dataset contains 2973371 tweets by 2848 Twitter users, which the US House Intelligence Committee has linked to the Russian Internet Research Agency (IRA). The data was collected and published by BIBREF0, and then made available online. The time span covers the period from February 2012 to May 2018."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do they only look at tweets?",
+    "paperId": "1910.02001",
+    "annotationId": "19ba254086b670eed6193d3217a959ad0dbc650b"
+  },
+  {
+    "id": "6e040e80f2da69d50386a90a38ed6d2fa4f77bbd",
+    "query": "In the paper \"TENER: Adapting Transformer Encoder for Named Entity Recognition\", Which NER dataset do they use?",
+    "type": "multi",
+    "expectedAnswer": "CoNLL2003; OntoNotes 5.0; OntoNotes 4.0.; Chinese NER dataset MSRA; Weibo NER; Resume NER",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "We evaluate our model in two English NER datasets and four Chinese NER datasets."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(1) CoNLL2003 is one of the most evaluated English NER datasets, which contains four different named entities: PERSON, LOCATION, ORGANIZATION, and MISC BIBREF34."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(2) OntoNotes 5.0 is an English NER dataset whose corpus comes from different domains, such as telephone conversation, newswire. We exclude the New Testaments portion since there is no named entity in it BIBREF8, BIBREF7. This dataset has eleven entity names and seven value types, like CARDINAL, MONEY, LOC."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(3) BIBREF35 released OntoNotes 4.0. In this paper, we use the Chinese part. We adopted the same pre-process as BIBREF36."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(4) The corpus of the Chinese NER dataset MSRA came from news domain BIBREF37."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(5) Weibo NER was built based on text in Chinese social media Sina Weibo BIBREF38, and it contained 4 kinds of entities."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 12 - Experiment ::: Data",
+            "text": "(6) Resume NER was annotated by BIBREF33."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which NER dataset do they use?",
+    "paperId": "1911.04474",
+    "annotationId": "2c7557d9a8329aa43c2563c30ec04ee220276ea1"
+  },
+  {
+    "id": "aebd1f0d728d0de5f76238844da044a44109f76f",
+    "query": "In the paper \"TENER: Adapting Transformer Encoder for Named Entity Recognition\", How do they incorporate direction and relative distance in attention?",
+    "type": "multi",
+    "expectedAnswer": "by using an relative sinusodial positional embedding and unscaled attention",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 9 - Proposed Model ::: Encoding Layer with Adapted Transformer ::: Direction- and Distance-Aware Attention",
+            "text": "Therefore, to improve the Transformer with direction- and distance-aware characteristic, we calculate the attention scores using the equations below:"
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 9 - Proposed Model ::: Encoding Layer with Adapted Transformer ::: Direction- and Distance-Aware Attention",
+            "text": "where $t$ is index of the target token, $j$ is the index of the context token, $Q_t, K_j$ is the query vector and key vector of token $t, j$ respectively, $W_q, W_v \\in \\mathbb {R}^{d \\times d_k}$. To get $H_{d_k}\\in \\mathbb {R}^{l \\times d_k}$, we first split $H$ into $d/d_k$ partitions in the second dimension, then for each head we use one partition. $\\mathbf {u} \\in \\mathbb {R}^{d_k}$, $\\mathbf {v} \\in \\mathbb {R}^{d_k}$ are learnable parameters, $R_{t-j}$ is the relative positional encoding, and $R_{t-j} \\in \\mathbb {R}^{d_k}$, $i$ in Eq.() is in the range $[0, \\frac{d_k}{2}]$. $Q_t^TK_j$ in Eq.() is the attention score between two tokens; $Q_t^TR_{t-j}$ is the $t$th token's bias on certain relative distance; $u^TK_j$ is the bias on the $j$th token; $v^TR_{t-j}$ is the bias term for certain distance and direction."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How do they incorporate direction and relative distance in attention?",
+    "paperId": "1911.04474",
+    "annotationId": "de691e4e0e53a1a4a5b17cbc30252d6796766575"
+  },
+  {
+    "id": "cb4086ad022197da79f28dc609d0de90108c4543",
+    "query": "In the paper \"TENER: Adapting Transformer Encoder for Named Entity Recognition\", Do they outperform current NER state-of-the-art models?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+            "section": "Section 17 - Conclusion",
+            "text": "In this paper, we propose TENER, a model adopting Transformer Encoder with specific customizations for the NER task. Transformer Encoder has a powerful ability to capture the long-range context. In order to make the Transformer more suitable to the NER task, we introduce the direction-aware, distance-aware and un-scaled attention. Experiments in two English NER tasks and four Chinese NER tasks show that the performance can be massively increased. Under the same pre-trained embeddings and external knowledge, our proposed modification outperforms previous models in the six datasets. Meanwhile, we also found the adapted Transformer is suitable for being used as the English character encoder, because it has the potentiality to extract intricate patterns from characters. Experiments in two English NER datasets show that the adapted Transformer character encoder performs better than BiLSTM and CNN character encoders."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do they outperform current NER state-of-the-art models?",
+    "paperId": "1911.04474",
+    "annotationId": "8832773c682bf12c9f7e55038cd17c9659ac1d60"
+  },
+  {
+    "id": "00db191facf903cef18fb1727d1cab638c277e0a",
+    "query": "In the paper \"Character n-gram Embeddings to Improve RNN Language Models\", What sized character n-grams do they use?",
+    "type": "single",
+    "expectedAnswer": "cahr3-MS-vec; char4-MS-vec; char2-MS-vec",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "character-n-gram-embeddings-to-improve-rnn-language-models.md",
+            "section": "Section 9 - Results",
+            "text": "Moreover, to investigate the effect of only char INLINEFORM0 -MS-vec, we ignore INLINEFORM1 in Equation EQREF5 . We refer to this setting as “Remove word embeddings INLINEFORM2 ” in Table TABREF24 . Table TABREF24 shows cahr3-MS-vec and char4-MS-vec are superior to char2-MS-vec. In the view of perplexity, char3-MS-vec and char4-MS-vec achieved comparable scores to each other. On the other hand, char3-MS-vec is composed of much smaller parameters. Furthermore, we decreased the embedding size INLINEFORM3 to adjust the number of parameters to the same size as the baseline (“Same #Params as baseline” in Table TABREF24 ). In this setting, char3-MS-vec achieved the best perplexity. Therefore, we consider that char3-MS-vec is more useful than char4-MS-vec, which is the answer to the fourth research question. We use the combination of the char3-MS-vec INLINEFORM4 and word embedding INLINEFORM5 in the following experiments."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What sized character n-grams do they use?",
+    "paperId": "1906.05506",
+    "annotationId": "1616eb202279e4d8fb461fc8994cc932f6c4832e"
+  },
+  {
+    "id": "a28c73a6a8c46a43a1eec2b42b542dd7fde1e30e",
+    "query": "In the paper \"Character n-gram Embeddings to Improve RNN Language Models\", Which dataset do they evaluate on for headline generation?",
+    "type": "single",
+    "expectedAnswer": "English Gigaword corpus",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "character-n-gram-embeddings-to-improve-rnn-language-models.md",
+            "section": "Section 7 - Datasets",
+            "text": "For headline generation, we used sentence-headline pairs extracted from the annotated English Gigaword corpus BIBREF35 in the same manner as BIBREF2 . The training set contains about 3.8M sentence-headline pairs. For evaluation, we exclude the test set constructed by BIBREF2 because it contains some invalid instances, as reported in BIBREF33 . We instead used the test sets constructed by BIBREF33 and BIBREF34 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which dataset do they evaluate on for headline generation?",
+    "paperId": "1906.05506",
+    "annotationId": "3d8dfc1c483967e298c62170248b06396767b008"
+  },
+  {
+    "id": "8e26c471ca0ee1b9779da04c0b81918fd310d0f3",
+    "query": "In the paper \"Character n-gram Embeddings to Improve RNN Language Models\", How do they combine ordinary word embeddings and ones constructed from character n-grams?",
+    "type": "single",
+    "expectedAnswer": "They use a sum of charn-MS-vec and the standard word embedding as an input of an RNN",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "character-n-gram-embeddings-to-improve-rnn-language-models.md",
+            "section": "Section 3 - Incorporating Character nn-gram Embeddings",
+            "text": "Figure FIGREF4 is the overview of the proposed method using character 3-gram embeddings (char3-MS-vec). As illustrated in this figure, our proposed method regards the sum of char3-MS-vec and the standard word embedding as an input of an RNN. In other words, let INLINEFORM0 be char INLINEFORM1 -MS-vec and we replace Equation with the following: DISPLAYFORM0"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How do they combine ordinary word embeddings and ones constructed from character n-grams?",
+    "paperId": "1906.05506",
+    "annotationId": "39aa26ae5841a4bdb7f27da78924ebd6c033832c"
+  },
+  {
+    "id": "23252644c04a043f630a855b563666dd57179d98",
+    "query": "In the paper \"UIT-ViIC: A Dataset for the First Evaluation on Vietnamese Image Captioning\", What are the other two Vietnamese datasets?",
+    "type": "single",
+    "expectedAnswer": "MS-COCO dataset translated to Vietnamese using Google Translate and through human annotation",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+            "section": "Section 11 - Experiments ::: Experiment Settings ::: Dataset preparation",
+            "text": "We conduct our experiments and do comparisons through three datasets with the same size and images of sportball category: Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset. The three sets are distributed into three subsets: 2,695 images for the training set, 924 images for validation set and 231 images for test set."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What are the other two Vietnamese datasets?",
+    "paperId": "2002.00175",
+    "annotationId": "50580b1cbf30578352a310af87141ea7326df3f6"
+  },
+  {
+    "id": "2f75b0498cf6a1fc35f1fb1cac44fc2fbd3d7878",
+    "query": "In the paper \"UIT-ViIC: A Dataset for the First Evaluation on Vietnamese Image Captioning\", Which English dataset do they evaluate on?",
+    "type": "single",
+    "expectedAnswer": "the original MS-COCO English dataset",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+            "section": "Section 11 - Experiments ::: Experiment Settings ::: Dataset preparation",
+            "text": "We conduct our experiments and do comparisons through three datasets with the same size and images of sportball category: Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset. The three sets are distributed into three subsets: 2,695 images for the training set, 924 images for validation set and 231 images for test set."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Which English dataset do they evaluate on?",
+    "paperId": "2002.00175",
+    "annotationId": "857f538be75d60f06bb2b913f68e656c9baf72e4"
+  },
+  {
+    "id": "0d3193d17c0a4edc8fa9854f279c2a1b878e8b29",
+    "query": "In the paper \"UIT-ViIC: A Dataset for the First Evaluation on Vietnamese Image Captioning\", What neural network models do they use in their evaluation?",
+    "type": "single",
+    "expectedAnswer": "CNN ; RNN - LSTM",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+            "section": "Section 7 - Image Captioning Models",
+            "text": "Overall, CNN is first used for extracting image features for encoder part. The image features which are presented in vectors will be used as layers for decoding. For decoder part, RNN - LSTM are used to embed the vectors to target sentences using words/tokens provided in vocabulary."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What neural network models do they use in their evaluation?",
+    "paperId": "2002.00175",
+    "annotationId": "bfc0904081e2a24d6fdfc58a41b082ef1c158cc7"
+  },
+  {
+    "id": "b424ad7f9214076b963a0077d7345d7bb5a7a205",
+    "query": "In the paper \"UIT-ViIC: A Dataset for the First Evaluation on Vietnamese Image Captioning\", Do they use crowdsourcing for the captions?",
+    "type": "single",
+    "expectedAnswer": "Yes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+            "section": "Section 1 - Introduction",
+            "text": "Therefore, we come up with the approach of constructing a Vietnamese Image Captioning dataset with descriptions written manually by human. Composed by Vietnamese people, the sentences would be more natural and friendlier to Vietnamese users. The main resources we used from MS-COCO for our dataset are images. Besides, we consider having our dataset focus on sportball category due to several reasons:"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "Do they use crowdsourcing for the captions?",
+    "paperId": "2002.00175",
+    "annotationId": "3727ffb8383ceb149f9a0e3b19f7b9bbfc02dae9"
+  },
+  {
+    "id": "0dfe43985dea45d93ae2504cccca15ae1e207ccf",
+    "query": "In the paper \"UIT-ViIC: A Dataset for the First Evaluation on Vietnamese Image Captioning\", What methods are used to build two other Viatnamese datsets?",
+    "type": "single",
+    "expectedAnswer": "Translation and annotation.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+            "section": "Section 11 - Experiments ::: Experiment Settings ::: Dataset preparation",
+            "text": "We conduct our experiments and do comparisons through three datasets with the same size and images of sportball category: Two Vietnamese datasets generated by two methods (translated by Google Translation service and annotated by human) and the original MS-COCO English dataset. The three sets are distributed into three subsets: 2,695 images for the training set, 924 images for validation set and 231 images for test set."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What methods are used to build two other Viatnamese datsets?",
+    "paperId": "2002.00175",
+    "annotationId": "79dbb399cfcc7b0c69d1a084c552fb03eae933f3"
+  },
+  {
+    "id": "552b1c813f25bf39ace6cd5eefa56f4e4dd70c84",
+    "query": "In the paper \"r/Fakeddit: A New Multimodal Benchmark Dataset for Fine-grained Fake News Detection\", What classification tasks do they experiment on?",
+    "type": "single",
+    "expectedAnswer": "fake news detection through text, image and text+image modes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+            "section": "Section 1 - Introduction",
+            "text": "We evaluate our dataset through text, image, and text+image modes with a neural network architecture that integrates both the image and text data. We run experiments for several types of models, providing a comprehensive overview of classification results."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What classification tasks do they experiment on?",
+    "paperId": "1911.03854",
+    "annotationId": "074e161fc2c940b784cc0d49950dde8b3fc6fda4"
+  },
+  {
+    "id": "1100e442e00c9914538a32aca7af994ce42e1b66",
+    "query": "In the paper \"r/Fakeddit: A New Multimodal Benchmark Dataset for Fine-grained Fake News Detection\", What categories of fake news are in the dataset?",
+    "type": "multi",
+    "expectedAnswer": "Satire/Parody; Misleading Content; Imposter Content; False Connection",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+            "section": "Section 3 - Fakeddit",
+            "text": "Satire/Parody: This category consists of content that spins true contemporary content with a satirical tone or information that makes it false. One of the four subreddits that make up this label is theonion, with headlines such as “Man Lowers Carbon Footprint By Bringing Reusable Bags Every Time He Buys Gas\". Other satirical subreddits are fakealbumcovers, satire, and waterfordwhispersnews."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+            "section": "Section 3 - Fakeddit",
+            "text": "Misleading Content: This category consists of information that is intentionally manipulated to fool the audience. Our dataset contains three subreddits in this category: propagandaposters, fakefacts, and savedyouaclick."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+            "section": "Section 3 - Fakeddit",
+            "text": "Imposter Content: This category contains the subredditsimulator subreddit, which contains bot-generated content and is trained on a large number of other subreddits. It also includes subsimulatorgpt2."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+            "section": "Section 3 - Fakeddit",
+            "text": "False Connection: Submission images in this category do not accurately support their text descriptions. We have four subreddits with this label, containing posts of images with captions that do not relate to the true meaning of the image. These include misleadingthumbnails, confusing_perspective, pareidolia, and fakehistoryporn."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What categories of fake news are in the dataset?",
+    "paperId": "1911.03854",
+    "annotationId": "8f7c4fce0ce80213a9ecce41e85246ccd3243f77"
+  },
+  {
+    "id": "8da8c4651979a4b1d1d3008c1f77bc7e9397183b",
+    "query": "In the paper \"Enhance word representation for out-of-vocabulary on Ubuntu dialogue corpus\", how does end of utterance and token tags affect the performance",
+    "type": "single",
+    "expectedAnswer": "Performance degrades if the tags are not used.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+            "section": "Section 11 - The roles of utterance and turn tags",
+            "text": "It can be observed that the performance is significantly degraded without two special tags. In order to understand how the two tags helps the model identify the important information, we perform a case study. We randomly selected a context-response pair where model trained with tags succeeded and model trained without tags failed. Since max pooling is used in Equations EQREF11 and , we apply max operator to each context token vector in Equation EQREF10 as the signal strength. Then tokens are ranked in a descending order by it. The same operation is applied to response tokens."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "how does end of utterance and token tags affect the performance",
+    "paperId": "1802.02614",
+    "annotationId": "8b0671b4e70e2a30dda1425bd9a0e5a1ecaae7b2"
+  },
+  {
+    "id": "8cf52ba480d372fc15024b3db704952f10fdca27",
+    "query": "In the paper \"Enhance word representation for out-of-vocabulary on Ubuntu dialogue corpus\", what are the baselines?",
+    "type": "single",
+    "expectedAnswer": "ESIM",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+            "section": "Section 1 - Introduction",
+            "text": "In this paper, we generate word embedding vectors on the training corpus based on word2vec BIBREF9 . Then we propose an algorithm to combine the generated one with the pre-trained word embedding vectors on a large general text corpus based on vector concatenation. The new word representation maintains information learned from both general text corpus and task-domain. The nice property of the algorithm is simplicity and little extra computational cost will be added. It can address word out-of-vocabulary issue effectively. This method can be applied to most NLP deep neural network models and is language-independent. We integrated our methods with ESIM(baseline model) BIBREF10 . The experimental results have shown that the proposed method has significantly improved the performance of original ESIM model and obtained state-of-the-art results on both Ubuntu Dialogue Corpus and Douban Conversation Corpus BIBREF11 . On Ubuntu Dialogue Corpus (V2), the improvement to the previous best baseline model (single) on INLINEFORM0 is 3.8% and our ensemble model on INLINEFORM1 is 75.9%. On Douban Conversation Corpus, the improvement to the previous best model (single) on INLINEFORM2 is 3.6%."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what are the baselines?",
+    "paperId": "1802.02614",
+    "annotationId": "19aac5c9b07ed87a132198dc2c28783e81b2f1d8"
+  },
+  {
+    "id": "d8ae36ae1b4d3af5b59ebd24efe94796101c1c12",
+    "query": "In the paper \"Enhance word representation for out-of-vocabulary on Ubuntu dialogue corpus\", what kind of conversations are in the douban conversation corpus?",
+    "type": "single",
+    "expectedAnswer": "Conversations that are typical for a social networking service.",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+            "section": "Section 6 - Dataset",
+            "text": "Douban conversation corpus BIBREF11 which are constructed from Douban group (a popular social networking service in China) is also used in experiments. Response candidates on the test set are collected by Lucene retrieval model, other than negative sampling without human judgment on Ubuntu Dialogue Corpus. That is, the last turn of each Douban dialogue with additional keywords extracted from the context on the test set was used as query to retrieve 10 response candidates from the Lucene index set (Details are referred to section 4 in BIBREF11 ). For the performance measurement on test set, we ignored samples with all negative responses or all positive responses. As a result, 6,670 context-response pairs were left on the test set. Some statistics of Douban conversation corpus are shown below:"
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what kind of conversations are in the douban conversation corpus?",
+    "paperId": "1802.02614",
+    "annotationId": "3539a198581e0f73266511071d6525eb7385b7ec"
+  },
+  {
+    "id": "2bd702174e915d97884d1571539fb1b5b0b7123a",
+    "query": "In the paper \"Enhance word representation for out-of-vocabulary on Ubuntu dialogue corpus\", what pretrained word embeddings are used?",
+    "type": "multi",
+    "expectedAnswer": "GloVe; FastText ",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+            "section": "Section 7 - Implementation details",
+            "text": "Word embedding matrix was initialized with pre-trained 300-dimensional GloVe vectors BIBREF28 . For character-level embedding, we used one hot encoding with 69 characters (68 ASCII characters plus one unknown character). Both word embedding and character embedding matrix were fixed during the training. After algorithm SECREF12 was applied, the remaining out-of-vocabulary words were initialized as zero vectors. We used Stanford PTBTokenizer BIBREF32 on the Ubuntu corpus. The same hyper-parameter settings are applied to both Ubuntu Dialogue and Douban conversation corpus. For the ensemble model, we use the average prediction output of models with different runs. On both corpuses, the dimension of word2vec vectors generated on the training set is 100."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+            "section": "Section 8 - Overall Results",
+            "text": "On Douban conversation corpus, FastText BIBREF7 pre-trained Chinese embedding vectors are used in ESIM + enhanced word vector whereas word2vec generated on training set is used in baseline model (ESIM). It can be seen from table TABREF23 that character embedding enhances the performance of original ESIM. Enhanced Word representation in algorithm SECREF12 improves the performance further and has shown that the proposed method is effective. Most models (RNN, CNN, LSTM, BiLSTM, Dual-Encoder) which encode the whole context (or response) into compact vectors before matching do not perform well. INLINEFORM0 directly models sequential structure of multi utterances in context and achieves good performance whereas ESIM implicitly makes use of end-of-utterance(__eou__) and end-of-turn (__eot__) token tags as shown in subsection SECREF41 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "what pretrained word embeddings are used?",
+    "paperId": "1802.02614",
+    "annotationId": "72fcf2bfbce7fbf7fe5f4f37dc1592e8de3d3cad"
+  },
+  {
+    "id": "bda21bfb2dd74085cbc355c70dab5984ef41dba7",
+    "query": "In the paper \"Identifying Visible Actions in Lifestyle Vlogs\", How many actions are present in the dataset?",
+    "type": "single",
+    "expectedAnswer": "14,769",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 1 - Introduction",
+            "text": "The paper makes three main contributions. First, we introduce a novel dataset consisting of 1,268 short video clips paired with sets of actions mentioned in the video transcripts, as well as manual annotations of whether the actions are visible or not. The dataset includes a total of 14,769 actions, 4,340 of which are visible. Second, we propose a set of strong baselines to determine whether an action is visible or not. Third, we introduce a multimodal neural architecture that combines information drawn from visual and linguistic clues, and show that it improves over models that rely on one modality at a time."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How many actions are present in the dataset?",
+    "paperId": "1906.04236",
+    "annotationId": "de99ba1f5dd95c7f599c3bd2102b643f68ed330f"
+  },
+  {
+    "id": "c2497552cf26671f6634b02814e63bb94ec7b273",
+    "query": "In the paper \"Identifying Visible Actions in Lifestyle Vlogs\", How many videos did they use?",
+    "type": "single",
+    "expectedAnswer": "1,268",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 1 - Introduction",
+            "text": "The paper makes three main contributions. First, we introduce a novel dataset consisting of 1,268 short video clips paired with sets of actions mentioned in the video transcripts, as well as manual annotations of whether the actions are visible or not. The dataset includes a total of 14,769 actions, 4,340 of which are visible. Second, we propose a set of strong baselines to determine whether an action is visible or not. Third, we introduce a multimodal neural architecture that combines information drawn from visual and linguistic clues, and show that it improves over models that rely on one modality at a time."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How many videos did they use?",
+    "paperId": "1906.04236",
+    "annotationId": "f00307e529e8f96e8c801296bb606fc6aa50b13d"
+  },
+  {
+    "id": "441a2b80e82266c2cc2b306c0069f2b564813fed",
+    "query": "In the paper \"Identifying Visible Actions in Lifestyle Vlogs\", What unimodal algorithms do they compare with?",
+    "type": "multi",
+    "expectedAnswer": "Concreteness; Feature-based Classifier; LSTM and ELMo; Yolo Object Detection",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 9 - Baselines",
+            "text": "Concreteness. We label as visible all the actions that have a concreteness score above a certain threshold, and label as non-visible the remaining ones. We fine tune the threshold on our validation set; for fine tuning, we consider threshold values between 3 and 5. Table TABREF20 shows the results obtained for this baseline."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 9 - Baselines",
+            "text": "Feature-based Classifier. For our second set of baselines, we run a classifier on subsets of all of our features. We use an SVM BIBREF50 , and perform five-fold cross-validation across the train and validation sets, fine tuning the hyper-parameters (kernel type, C, gamma) using a grid search. We run experiments with various combinations of features: action GloVe embeddings; POS embeddings; embeddings of sentence-level context (Context INLINEFORM0 ) and action-level context (Context INLINEFORM1 ); concreteness score. The combinations that perform best during cross-validation on the combined train and validation sets are shown in Table TABREF20 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 9 - Baselines",
+            "text": "LSTM and ELMo. We also consider an LSTM model BIBREF36 that takes as input the tokenized action sequences padded to the length of the longest action. These are passed through a trainable embedding layer, initialized with GloVe embeddings, before the LSTM. The LSTM output is then passed through a feed forward network of fully connected layers, each followed by a dropout layer BIBREF51 at a rate of 50%. We use a sigmoid activation function after the last hidden layer to get an output probability distribution. We fine tune the model on the validation set for the number of training epochs, batch size, size of LSTM, and number of fully-connected layers."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 9 - Baselines",
+            "text": "We build a similar model that embeds actions using ELMo (composed of 2 bi-LSTMs). We pass these embeddings through the same feed forward network and sigmoid activation function. The results for both the LSTM and ELMo models are shown in Table TABREF20 ."
+          }
+        ]
+      },
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 9 - Baselines",
+            "text": "Yolo Object Detection. Our final baseline leverages video information from the YOLO9000 object detector. This baseline builds on the intuition that many visible actions involve visible objects. We thus label an action as visible if it contains at least one noun similar to objects detected in its corresponding miniclip. To measure similarity, we compute both the Wu-Palmer (WUP) path-length-based semantic similarity BIBREF52 and the cosine similarity on the GloVe word embeddings. For every action in a miniclip, each noun is compared to all detected objects and assigned a similarity score. As in our concreteness baseline, the action is assigned the highest score of its corresponding nouns. We use the validation data to fine tune the similarity threshold that decides if an action is visible or not. The results are reported in Table TABREF20 . Examples of actions that contain one or more words similar to detected objects by Yolo can be seen in Figure FIGREF18 ."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What unimodal algorithms do they compare with?",
+    "paperId": "1906.04236",
+    "annotationId": "52f1eee4c80aae87da6a1e82cab53983cb2da0ea"
+  },
+  {
+    "id": "e462efb58c71f186cd6b315a2d861cbb7171f65b",
+    "query": "In the paper \"Identifying Visible Actions in Lifestyle Vlogs\", What platform was used for crowdsourcing?",
+    "type": "single",
+    "expectedAnswer": "Amazon Mechanical Turk (AMT)",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 5 - Visual Action Annotation",
+            "text": "Our goal is to identify which of the actions extracted from the transcripts are visually depicted in the videos. We create an annotation task on Amazon Mechanical Turk (AMT) to identify actions that are visible."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "What platform was used for crowdsourcing?",
+    "paperId": "1906.04236",
+    "annotationId": "1b2fef17ccd67cdba9ea2b4eab76630282349a18"
+  },
+  {
+    "id": "5364fe5f256f1263a939e0a199c3708727ad856a",
+    "query": "In the paper \"Identifying Visible Actions in Lifestyle Vlogs\", How long are the videos?",
+    "type": "single",
+    "expectedAnswer": "length of our collected videos varies from two minutes to twenty minutes",
+    "requiredEvidence": [
+      {
+        "alternatives": [
+          {
+            "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+            "section": "Section 4 - Data Gathering",
+            "text": "Segment Videos into Miniclips. The length of our collected videos varies from two minutes to twenty minutes. To ease the annotation process, we split each video into miniclips (short video sequences of maximum one minute). Miniclips are split to minimize the chance that the same action is shown across multiple miniclips. This is done automatically, based on the transcript timestamp of each action. Because YouTube transcripts have timing information, we are able to line up each action with its corresponding frames in the video. We sometimes notice a gap of several seconds between the time an action occurs in the transcript and the time it is shown in the video. To address this misalignment, we first map the actions to the miniclips using the time information from the transcript. We then expand the miniclip by 15 seconds before the first action and 15 seconds after the last action. This increases the chance that all actions will be captured in the miniclip."
+          }
+        ]
+      }
+    ],
+    "originalQuestion": "How long are the videos?",
+    "paperId": "1906.04236",
+    "annotationId": "70aab55ba0d0b060ec37007a2082dea55f4dc259"
+  }
+]

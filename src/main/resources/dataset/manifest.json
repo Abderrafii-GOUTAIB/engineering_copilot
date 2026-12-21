@@ -1,0 +1,186 @@
+{
+  "dev": [
+    {
+      "id": "1909.09587",
+      "source": "zero-shot-reading-comprehension-by-cross-lingual-transfer-learning-with-multi-lingual-language-representation-model.md",
+      "words": 2657,
+      "questions": 3
+    },
+    {
+      "id": "1911.01371",
+      "source": "affective-behaviour-analysis-of-on-line-user-interactions-are-on-line-support-groups-more-therapeutic-than-twitter.md",
+      "words": 3963,
+      "questions": 2
+    },
+    {
+      "id": "1610.09225",
+      "source": "sentiment-analysis-of-twitter-data-for-predicting-stock-market-movements.md",
+      "words": 2853,
+      "questions": 2
+    },
+    {
+      "id": "1909.03135",
+      "source": "to-lemmatize-or-not-to-lemmatize-how-word-normalisation-affects-elmo-performance-in-word-sense-disambiguation.md",
+      "words": 3127,
+      "questions": 3
+    },
+    {
+      "id": "1611.02988",
+      "source": "distant-supervision-for-emotion-detection-using-facebook-reactions.md",
+      "words": 3545,
+      "questions": 3
+    },
+    {
+      "id": "1806.03125",
+      "source": "text-classification-based-on-word-subspace-with-term-frequency.md",
+      "words": 5395,
+      "questions": 2
+    },
+    {
+      "id": "1603.09631",
+      "source": "data-collection-for-interactive-learning-through-the-dialog.md",
+      "words": 2892,
+      "questions": 2
+    },
+    {
+      "id": "1809.00530",
+      "source": "adaptive-semi-supervised-learning-for-cross-domain-sentiment-classification.md",
+      "words": 5248,
+      "questions": 3
+    },
+    {
+      "id": "1909.00015",
+      "source": "adaptively-sparse-transformers.md",
+      "words": 5199,
+      "questions": 2
+    },
+    {
+      "id": "2004.04721",
+      "source": "translation-artifacts-in-cross-lingual-transfer-learning.md",
+      "words": 4321,
+      "questions": 5
+    },
+    {
+      "id": "1805.01445",
+      "source": "the-fine-line-between-linguistic-generalization-and-failure-in-seq2seq-attention-models.md",
+      "words": 2061,
+      "questions": 2
+    },
+    {
+      "id": "1909.09067",
+      "source": "a-corpus-for-automatic-readability-assessment-and-text-simplification-of-german.md",
+      "words": 2701,
+      "questions": 2
+    },
+    {
+      "id": "1909.01383",
+      "source": "context-aware-monolingual-repair-for-neural-machine-translation.md",
+      "words": 3993,
+      "questions": 2
+    },
+    {
+      "id": "1609.00559",
+      "source": "improving-correlation-with-human-judgments-by-integrating-semantic-similarity-with-second-order-vectors.md",
+      "words": 4464,
+      "questions": 3
+    },
+    {
+      "id": "2002.01984",
+      "source": "uncc-biomedical-semantic-question-answering-systems-bioasq-task-7b-phase-b.md",
+      "words": 7109,
+      "questions": 4
+    }
+  ],
+  "prod": [
+    {
+      "id": "2001.05540",
+      "source": "insertion-deletion-transformer.md",
+      "words": 2135,
+      "questions": 2
+    },
+    {
+      "id": "1908.10149",
+      "source": "incremental-improvement-of-a-question-answering-system-by-re-ranking-answer-candidates-using-machine-learning.md",
+      "words": 3278,
+      "questions": 3
+    },
+    {
+      "id": "1606.02601",
+      "source": "a-joint-model-for-word-embedding-and-word-morphology.md",
+      "words": 3891,
+      "questions": 3
+    },
+    {
+      "id": "1912.04979",
+      "source": "advances-in-online-audio-visual-meeting-transcription.md",
+      "words": 5744,
+      "questions": 2
+    },
+    {
+      "id": "1908.09590",
+      "source": "rethinking-attribute-representation-and-injection-for-sentiment-classification.md",
+      "words": 4691,
+      "questions": 2
+    },
+    {
+      "id": "2004.04478",
+      "source": "recommendation-chart-of-domains-for-cross-domain-sentiment-analysis-findings-of-a-20-domain-study.md",
+      "words": 4813,
+      "questions": 3
+    },
+    {
+      "id": "2001.04346",
+      "source": "asymmetrical-hierarchical-networks-with-attentive-interactions-for-interpretable-review-based-recommendation.md",
+      "words": 5297,
+      "questions": 3
+    },
+    {
+      "id": "1708.05482",
+      "source": "a-question-answering-approach-to-emotion-cause-extraction.md",
+      "words": 4375,
+      "questions": 4
+    },
+    {
+      "id": "1910.02001",
+      "source": "predicting-the-role-of-political-trolls-in-social-media.md",
+      "words": 5311,
+      "questions": 4
+    },
+    {
+      "id": "1911.04474",
+      "source": "tener-adapting-transformer-encoder-for-named-entity-recognition.md",
+      "words": 3953,
+      "questions": 3
+    },
+    {
+      "id": "1906.05506",
+      "source": "character-n-gram-embeddings-to-improve-rnn-language-models.md",
+      "words": 3153,
+      "questions": 3
+    },
+    {
+      "id": "2002.00175",
+      "source": "uit-viic-a-dataset-for-the-first-evaluation-on-vietnamese-image-captioning.md",
+      "words": 3244,
+      "questions": 5
+    },
+    {
+      "id": "1911.03854",
+      "source": "r-fakeddit-a-new-multimodal-benchmark-dataset-for-fine-grained-fake-news-detection.md",
+      "words": 2055,
+      "questions": 2
+    },
+    {
+      "id": "1802.02614",
+      "source": "enhance-word-representation-for-out-of-vocabulary-on-ubuntu-dialogue-corpus.md",
+      "words": 3134,
+      "questions": 4
+    },
+    {
+      "id": "1906.04236",
+      "source": "identifying-visible-actions-in-lifestyle-vlogs.md",
+      "words": 4476,
+      "questions": 5
+    }
+  ]
+}

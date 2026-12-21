@@ -10,6 +10,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 @RestController
@@ -27,9 +29,22 @@ public class DocumentIngestionController {
             value = "/ingest",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-    public DocumentIngestionResponse ingest(
-            @RequestParam("file") MultipartFile file)
+    public List<DocumentIngestionResponse> ingest(
+            @RequestParam("files") List<MultipartFile> files)
             throws IOException {
+
+        List<DocumentIngestionResponse> responses =
+                new ArrayList<>();
+
+        for (MultipartFile file : files) {
+            responses.add(ingestFile(file));
+        }
+
+        return responses;
+    }
+
+    private DocumentIngestionResponse ingestFile(
+            MultipartFile file) throws IOException {
 
         String filename = file.getOriginalFilename();
 
