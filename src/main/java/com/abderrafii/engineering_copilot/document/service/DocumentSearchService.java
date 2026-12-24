@@ -5,6 +5,7 @@ import com.abderrafii.engineering_copilot.document.model.DocumentSearchResponse;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,9 +14,13 @@ import java.util.List;
 public class DocumentSearchService {
 
     private final VectorStore vectorStore;
+    private final NeighborRetrievalService neighborRetrievalService;
+    @Value("${copilot.retrieval.neighbor-radius:0}")
+    private int neighborRadius;
 
-    public DocumentSearchService(VectorStore vectorStore) {
+    public DocumentSearchService(VectorStore vectorStore, NeighborRetrievalService neighborRetrievalService) {
         this.vectorStore = vectorStore;
+        this.neighborRetrievalService = neighborRetrievalService;
     }
 
     public List<DocumentSearchResponse> search(
@@ -41,7 +46,7 @@ public class DocumentSearchService {
         );
 
 
-        return documents.stream()
+        var anchorResponses = documents.stream()
                 .map(document -> new DocumentSearchResponse(
                         document.getId(),
                         document.getText(),
@@ -49,5 +54,10 @@ public class DocumentSearchService {
                         document.getMetadata()
                 ))
                 .toList();
+
+        return neighborRetrievalService.expand(
+                anchorResponses,
+                neighborRadius
+        );
     }
 }
