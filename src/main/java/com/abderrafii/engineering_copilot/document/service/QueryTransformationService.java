@@ -1,7 +1,11 @@
 package com.abderrafii.engineering_copilot.document.service;
 
 import com.abderrafii.engineering_copilot.document.model.DocumentSearchRequest;
+import com.abderrafii.engineering_copilot.document.model.QueryMetadata;
 import com.abderrafii.engineering_copilot.document.repository.SourceRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.text.Normalizer;
@@ -11,10 +15,16 @@ import java.util.regex.Pattern;
 @Service
 public class QueryTransformationService {
 
-    private final SourceRepository sourceRepository;
+    private static final Logger log =
+            LoggerFactory.getLogger(
+                    QueryTransformationService.class
+            );
 
-    // Expected QASPER question format:
-    // In the paper "TITLE", QUESTION
+    private final SourceRepository sourceRepository;
+    private final LlmQueryMetadataExtractor llmExtractor;
+    private final String mode;
+
+    // Existing deterministic QASPER extraction pattern.
     private static final Pattern PAPER_QUERY_PATTERN =
             Pattern.compile(
                     "^\\s*In\\s+the\\s+paper\\s+\"([^\"]+)\"\\s*,\\s*(\\S.*)$",
@@ -22,80 +32,141 @@ public class QueryTransformationService {
             );
 
     public QueryTransformationService(
-            SourceRepository sourceRepository
+            SourceRepository sourceRepository,
+            LlmQueryMetadataExtractor llmExtractor,
+            @Value("${copilot.retrieval.query-transformation-mode:DETERMINISTIC}")
+            String mode
     ) {
         this.sourceRepository = sourceRepository;
+        this.llmExtractor = llmExtractor;
+        this.mode = mode.trim().toUpperCase(Locale.ROOT);
+
+        if (!this.mode.equals("DETERMINISTIC")
+                && !this.mode.equals("LLM")) {
+            throw new IllegalArgumentException(
+                    "Unsupported query transformation mode: " + mode
+            );
+        }
     }
 
     public DocumentSearchRequest transform(
             DocumentSearchRequest request
     ) {
 
-        // Respect a source explicitly provided by the caller.
+        // Preserve an explicit source filter.
         if (request.source() != null
                 && !request.source().isBlank()) {
             return request;
         }
 
-        // Keep the original request if no query is available.
         if (request.query() == null
                 || request.query().isBlank()) {
             return request;
         }
 
-        var matcher = PAPER_QUERY_PATTERN.matcher(
-                request.query()
-        );
+        // STEP 1: Select the extraction approach.
+        QueryMetadata metadata = switch (mode) {
+            case "LLM" -> extractWithLlm(request.query());
+            case "DETERMINISTIC" ->
+                    extractDeterministically(request.query());
+            default -> throw new IllegalStateException(
+                    "Unexpected mode"
+            );
+        };
 
-        // Fallback for natural questions without a paper title.
-        if (!matcher.matches()) {
+        // STEP 2: Validate the extracted title.
+        if (metadata == null
+                || metadata.documentTitle() == null
+                || metadata.documentTitle().isBlank()) {
             return request;
         }
 
-        // Extract the document title.
-        String title = matcher.group(1).trim();
+        String title = metadata.documentTitle().trim();
 
-        // Extract the actual information request.
-        String question = matcher.group(2).trim();
+        // The title must come from the original question.
+        // Reject invented document references.
+        if (!request.query().contains(title)) {
+            return request;
+        }
 
-        // Convert the title into the expected markdown filename.
+        // STEP 3: Resolve the actual source.
         String source = titleToSource(title);
 
-        // Never apply a guessed source that does not exist.
         if (source.isBlank()
                 || !sourceRepository.existsBySource(source)) {
             return request;
         }
 
-        // Preserve the original retrieval configuration.
+        // STEP 4: Validate the extracted question.
+        String question = metadata.question();
+
+        // This experiment isolates metadata extraction.
+        // Do not allow the LLM to rewrite the question yet.
+        if (question == null
+                || question.isBlank()
+                || !request.query().contains(question.trim())) {
+            question = request.query();
+        }
+
+        // STEP 5: Build the transformed request.
         return new DocumentSearchRequest(
-                question,
+                question.trim(),
                 request.topK(),
                 request.similarityThreshold(),
                 source
         );
     }
 
+    private QueryMetadata extractDeterministically(
+            String query
+    ) {
+
+        var matcher = PAPER_QUERY_PATTERN.matcher(query);
+
+        if (!matcher.matches()) {
+            return null;
+        }
+
+        return new QueryMetadata(
+                matcher.group(1).trim(),
+                matcher.group(2).trim()
+        );
+    }
+
+    private QueryMetadata extractWithLlm(String query) {
+
+        try {
+            return llmExtractor.extract(query);
+        } catch (RuntimeException exception) {
+
+            // Graceful fallback if the model call
+            // or structured output conversion fails.
+            log.warn(
+                    "LLM metadata extraction failed: {}",
+                    exception.getClass().getSimpleName()
+            );
+
+            return null;
+        }
+    }
+
     private String titleToSource(String title) {
 
-        // Normalize accents and special characters.
+        // Support an explicitly provided Markdown filename.
+        if (title.toLowerCase(Locale.ROOT).endsWith(".md")) {
+            return title;
+        }
+
+        // Preserve the existing QASPER filename convention.
         String slug = Normalizer.normalize(
                         title,
                         Normalizer.Form.NFD
                 )
                 .replaceAll("\\p{M}+", "")
                 .toLowerCase(Locale.ROOT)
-
-                // Replace punctuation and spaces with hyphens.
                 .replaceAll("[^a-z0-9]+", "-")
-
-                // Remove leading and trailing hyphens.
                 .replaceAll("^-+|-+$", "");
 
-        if (slug.isBlank()) {
-            return "";
-        }
-
-        return slug + ".md";
+        return slug.isBlank() ? "" : slug + ".md";
     }
 }
