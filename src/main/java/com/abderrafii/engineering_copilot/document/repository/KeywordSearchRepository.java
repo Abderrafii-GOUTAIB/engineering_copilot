@@ -1,11 +1,13 @@
 package com.abderrafii.engineering_copilot.document.repository;
 
 import com.abderrafii.engineering_copilot.document.model.DocumentSearchResponse;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.sql.Types;
 import java.util.List;
 import java.util.Map;
 
@@ -23,18 +25,37 @@ public class KeywordSearchRepository {
         this.jsonMapper = jsonMapper;
     }
 
+    // Preserve compatibility with existing callers.
     public List<DocumentSearchResponse> search(
             String query,
             int topK
     ) {
-        // Convert the user query into normalized search terms.
-        // Match chunks containing all the required terms.
+        return search(query, topK, null);
+    }
+
+    public List<DocumentSearchResponse> search(
+            String query,
+            int topK,
+            String source
+    ) {
+
+        // Normalize query terms using PostgreSQL FTS.
+        // Combine terms using OR.
+        // Optionally restrict retrieval to a specific source.
         // Rank matching chunks by lexical relevance.
-        String sqlAnd = """
+
+        String sql = """
                 WITH search_query AS (
-                    SELECT plainto_tsquery(
-                        'english', :query
-                    ) AS terms
+                    SELECT
+                        string_agg(
+                            quote_literal(term),
+                            ' | '
+                        )::tsquery AS terms
+                    FROM unnest(
+                        tsvector_to_array(
+                            to_tsvector('english', :query)
+                        )
+                    ) AS t(term)
                 )
                 SELECT
                     v.id,
@@ -48,50 +69,21 @@ public class KeywordSearchRepository {
                 CROSS JOIN search_query q
                 WHERE to_tsvector('english', v.content)
                       @@ q.terms
+                  AND (
+                      :source IS NULL
+                      OR v.metadata ->> 'source' = :source
+                  )
                 ORDER BY score DESC, v.id
                 LIMIT :topK
                 """;
 
-        // Convert the user query into normalized lexical terms.
-// Combine terms using OR instead of AND.
-// Rank matching chunks by lexical relevance.
-        String sql = """
-        WITH search_query AS (
-            SELECT
-                string_agg(
-                    quote_literal(term),
-                    ' | '
-                )::tsquery AS terms
-            FROM unnest(
-                tsvector_to_array(
-                    to_tsvector('english', :query)
-                )
-            ) AS t(term)
-        )
-        SELECT
-            v.id,
-            v.content,
-            v.metadata,
-            ts_rank(
-                to_tsvector('english', v.content),
-                q.terms
-            ) AS score
-        FROM vector_store v
-        CROSS JOIN search_query q
-        WHERE to_tsvector('english', v.content)
-              @@ q.terms
-        ORDER BY score DESC, v.id
-        LIMIT :topK
-        """;
+        // Explicit SQL type allows nullable source parameters.
+        var params = new MapSqlParameterSource()
+                .addValue("query", query)
+                .addValue("topK", topK)
+                .addValue("source", source, Types.VARCHAR);
 
-
-
-        var params = Map.of(
-                "query", query,
-                "topK", topK
-        );
-
-        // Reuse the existing DocumentSearchResponse DTO.
+        // Map SQL results to the existing response DTO.
         return jdbcTemplate.query(sql, params, (rs, rowNum) ->
                 new DocumentSearchResponse(
                         rs.getString("id"),

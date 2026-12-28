@@ -15,54 +15,85 @@ public class DocumentSearchService {
 
     private final VectorStore vectorStore;
     private final NeighborRetrievalService neighborRetrievalService;
+    private final KeywordSearchService keywordSearchService;
+    private final ReciprocalRankFusionService reciprocalRankFusion;
+
     @Value("${copilot.retrieval.neighbor-radius:0}")
     private int neighborRadius;
-    private final KeywordSearchService keywordSearchService;
-    @Value("${copilot.retrieval.strategy}")
+
+    @Value("${copilot.retrieval.strategy:SEMANTIC}")
     private String retrievalStrategy;
 
-    public DocumentSearchService(VectorStore vectorStore, NeighborRetrievalService neighborRetrievalService, KeywordSearchService keywordSearchService) {
+    public DocumentSearchService(
+            VectorStore vectorStore,
+            NeighborRetrievalService neighborRetrievalService,
+            KeywordSearchService keywordSearchService,
+            ReciprocalRankFusionService reciprocalRankFusion
+    ) {
         this.vectorStore = vectorStore;
         this.neighborRetrievalService = neighborRetrievalService;
         this.keywordSearchService = keywordSearchService;
+        this.reciprocalRankFusion = reciprocalRankFusion;
     }
 
     public List<DocumentSearchResponse> search(
-            DocumentSearchRequest request) {
+            DocumentSearchRequest request
+    ) {
 
+        // Select the configured retrieval strategy.
+        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
+            return keywordSearch(request);
+        }
+
+        if ("HYBRID".equalsIgnoreCase(retrievalStrategy)) {
+            return hybridSearch(request);
+        }
+
+        // Preserve the existing semantic retrieval behavior.
+        var anchors = semanticSearch(request);
+
+        return neighborRetrievalService.expand(
+                anchors,
+                neighborRadius
+        );
+    }
+
+    /**
+     * Retrieve chunks using vector similarity.
+     */
+    private List<DocumentSearchResponse> semanticSearch(
+            DocumentSearchRequest request
+    ) {
+
+        // Build the semantic search request.
         var builder = SearchRequest.builder()
                 .query(request.query())
                 .topK(request.topK())
-                .similarityThreshold(request.similarityThreshold());
+                .similarityThreshold(
+                        request.similarityThreshold()
+                );
 
+        // Apply optional metadata filtering.
         if (request.source() != null
                 && !request.source().isBlank()) {
 
             var filter = new FilterExpressionBuilder();
 
             builder.filterExpression(
-                    filter.eq("source", request.source()).build()
+                    filter.eq(
+                            "source",
+                            request.source()
+                    ).build()
             );
         }
 
-
-        var searchRequest = builder.build();
-
-
-        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
-            return keywordSearchService.search(
-                    searchRequest.getQuery(),
-                    searchRequest.getTopK()
-            );
-        }
-
-
+        // Execute vector similarity search.
         var documents = vectorStore.similaritySearch(
-                searchRequest
+                builder.build()
         );
 
-
-        var anchorResponses = documents.stream()
+        // Preserve the ranking returned by the vector store.
+        return documents.stream()
                 .map(document -> new DocumentSearchResponse(
                         document.getId(),
                         document.getText(),
@@ -70,10 +101,41 @@ public class DocumentSearchService {
                         document.getMetadata()
                 ))
                 .toList();
+    }
 
-        return neighborRetrievalService.expand(
-                anchorResponses,
-                neighborRadius
+    /**
+     * Retrieve chunks using PostgreSQL Full-Text Search.
+     */
+    private List<DocumentSearchResponse> keywordSearch(
+            DocumentSearchRequest request
+    ) {
+
+        return keywordSearchService.search(
+                request.query(),
+                request.topK(),
+                request.source()
+        );
+    }
+
+    /**
+     * Combine semantic and keyword retrieval using RRF.
+     */
+    private List<DocumentSearchResponse> hybridSearch(
+            DocumentSearchRequest request
+    ) {
+
+        // Step 1: Retrieve semantic candidates.
+        var semanticResults = semanticSearch(request);
+
+        // Step 2: Retrieve lexical candidates.
+        var keywordResults = keywordSearch(request);
+
+        // Step 3: Fuse rankings and remove duplicates.
+        // Step 4: Return only the final Top-K chunks.
+        return reciprocalRankFusion.fuse(
+                semanticResults,
+                keywordResults,
+                request.topK()
         );
     }
 }
