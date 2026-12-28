@@ -16,10 +16,11 @@ public class DocumentSearchService {
     private final VectorStore vectorStore;
     private final NeighborRetrievalService neighborRetrievalService;
     private final KeywordSearchService keywordSearchService;
-    private final ReciprocalRankFusionService reciprocalRankFusionService;
-
-    // NEW: Pre-retrieval transformation.
+    private final ReciprocalRankFusionService reciprocalRankFusion;
     private final QueryTransformationService queryTransformationService;
+
+    // NEW: Query rewriting component.
+    private final QueryRewritingService queryRewritingService;
 
     @Value("${copilot.retrieval.neighbor-radius:0}")
     private int neighborRadius;
@@ -27,35 +28,45 @@ public class DocumentSearchService {
     @Value("${copilot.retrieval.strategy:SEMANTIC}")
     private String retrievalStrategy;
 
-    // NEW: Enable or disable query transformation.
     @Value("${copilot.retrieval.query-transformation-enabled:false}")
     private boolean queryTransformationEnabled;
+
+    // NEW: Independently control query rewriting.
+    @Value("${copilot.retrieval.query-rewriting-enabled:false}")
+    private boolean queryRewritingEnabled;
 
     public DocumentSearchService(
             VectorStore vectorStore,
             NeighborRetrievalService neighborRetrievalService,
             KeywordSearchService keywordSearchService,
-            ReciprocalRankFusionService reciprocalRankFusionService,
-            QueryTransformationService queryTransformationService
+            ReciprocalRankFusionService reciprocalRankFusion,
+            QueryTransformationService queryTransformationService,
+            QueryRewritingService queryRewritingService
     ) {
         this.vectorStore = vectorStore;
         this.neighborRetrievalService = neighborRetrievalService;
         this.keywordSearchService = keywordSearchService;
-        this.reciprocalRankFusionService = reciprocalRankFusionService;
+        this.reciprocalRankFusion = reciprocalRankFusion;
         this.queryTransformationService = queryTransformationService;
+        this.queryRewritingService = queryRewritingService;
     }
 
     public List<DocumentSearchResponse> search(
             DocumentSearchRequest request
     ) {
 
-        // STEP 1: Pre-Retrieval.
-        // Prepare the request before selecting a search engine.
+        // PRE-RETRIEVAL — Step 1: Metadata extraction.
         var preparedRequest = queryTransformationEnabled
                 ? queryTransformationService.transform(request)
                 : request;
 
-        // STEP 2: Candidate Retrieval.
+        // PRE-RETRIEVAL — Step 2: Query rewriting.
+        if (queryRewritingEnabled) {
+            preparedRequest =
+                    queryRewritingService.rewrite(preparedRequest);
+        }
+
+        // CANDIDATE RETRIEVAL — Select search strategy.
         if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
             return keywordSearch(preparedRequest);
         }
@@ -66,8 +77,7 @@ public class DocumentSearchService {
 
         var anchors = semanticSearch(preparedRequest);
 
-        // STEP 3: Post-Retrieval.
-        // Keep existing semantic neighbor expansion.
+        // POST-RETRIEVAL — Existing semantic neighbor expansion.
         return neighborRetrievalService.expand(
                 anchors,
                 neighborRadius
@@ -81,21 +91,16 @@ public class DocumentSearchService {
         var builder = SearchRequest.builder()
                 .query(request.query())
                 .topK(request.topK())
-                .similarityThreshold(
-                        request.similarityThreshold()
-                );
+                .similarityThreshold(request.similarityThreshold());
 
-        // Apply the source filter if available.
+        // Apply optional source filtering.
         if (request.source() != null
                 && !request.source().isBlank()) {
 
             var filter = new FilterExpressionBuilder();
 
             builder.filterExpression(
-                    filter.eq(
-                            "source",
-                            request.source()
-                    ).build()
+                    filter.eq("source", request.source()).build()
             );
         }
 
@@ -128,13 +133,11 @@ public class DocumentSearchService {
             DocumentSearchRequest request
     ) {
 
-        // Both engines receive the same prepared request.
         var semanticResults = semanticSearch(request);
 
         var keywordResults = keywordSearch(request);
 
-        // Combine rankings using RRF.
-        return reciprocalRankFusionService.fuse(
+        return reciprocalRankFusion.fuse(
                 semanticResults,
                 keywordResults,
                 request.topK()
