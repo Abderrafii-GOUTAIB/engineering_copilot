@@ -17,10 +17,14 @@ public class DocumentSearchService {
     private final NeighborRetrievalService neighborRetrievalService;
     @Value("${copilot.retrieval.neighbor-radius:0}")
     private int neighborRadius;
+    private final KeywordSearchService keywordSearchService;
+    @Value("${copilot.retrieval.strategy}")
+    private String retrievalStrategy;
 
-    public DocumentSearchService(VectorStore vectorStore, NeighborRetrievalService neighborRetrievalService) {
+    public DocumentSearchService(VectorStore vectorStore, NeighborRetrievalService neighborRetrievalService, KeywordSearchService keywordSearchService) {
         this.vectorStore = vectorStore;
         this.neighborRetrievalService = neighborRetrievalService;
+        this.keywordSearchService = keywordSearchService;
     }
 
     public List<DocumentSearchResponse> search(
@@ -41,8 +45,20 @@ public class DocumentSearchService {
             );
         }
 
+
+        var searchRequest = builder.build();
+
+
+        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
+            return keywordSearchService.search(
+                    searchRequest.getQuery(),
+                    searchRequest.getTopK()
+            );
+        }
+
+
         var documents = vectorStore.similaritySearch(
-                builder.build()
+                searchRequest
         );
 
 
