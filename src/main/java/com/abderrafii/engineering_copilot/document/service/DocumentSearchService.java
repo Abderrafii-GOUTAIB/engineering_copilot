@@ -16,11 +16,12 @@ public class DocumentSearchService {
     private final VectorStore vectorStore;
     private final NeighborRetrievalService neighborRetrievalService;
     private final KeywordSearchService keywordSearchService;
-    private final ReciprocalRankFusionService reciprocalRankFusion;
+    private final ReciprocalRankFusionService reciprocalRankFusionService;
     private final QueryTransformationService queryTransformationService;
-
-    // NEW: Query rewriting component.
     private final QueryRewritingService queryRewritingService;
+
+    // NEW: Multi-query generation.
+    private final MultiQueryService multiQueryService;
 
     @Value("${copilot.retrieval.neighbor-radius:0}")
     private int neighborRadius;
@@ -31,57 +32,110 @@ public class DocumentSearchService {
     @Value("${copilot.retrieval.query-transformation-enabled:false}")
     private boolean queryTransformationEnabled;
 
-    // NEW: Independently control query rewriting.
     @Value("${copilot.retrieval.query-rewriting-enabled:false}")
     private boolean queryRewritingEnabled;
+
+    @Value("${copilot.retrieval.multi-query-enabled:false}")
+    private boolean multiQueryEnabled;
 
     public DocumentSearchService(
             VectorStore vectorStore,
             NeighborRetrievalService neighborRetrievalService,
             KeywordSearchService keywordSearchService,
-            ReciprocalRankFusionService reciprocalRankFusion,
+            ReciprocalRankFusionService reciprocalRankFusionService,
             QueryTransformationService queryTransformationService,
-            QueryRewritingService queryRewritingService
+            QueryRewritingService queryRewritingService,
+            MultiQueryService multiQueryService
     ) {
+
         this.vectorStore = vectorStore;
         this.neighborRetrievalService = neighborRetrievalService;
         this.keywordSearchService = keywordSearchService;
-        this.reciprocalRankFusion = reciprocalRankFusion;
+        this.reciprocalRankFusionService = reciprocalRankFusionService;
         this.queryTransformationService = queryTransformationService;
         this.queryRewritingService = queryRewritingService;
+        this.multiQueryService = multiQueryService;
     }
 
     public List<DocumentSearchResponse> search(
             DocumentSearchRequest request
     ) {
 
-        // PRE-RETRIEVAL — Step 1: Metadata extraction.
+        // PRE-RETRIEVAL: Metadata extraction.
         var preparedRequest = queryTransformationEnabled
                 ? queryTransformationService.transform(request)
                 : request;
 
-        // PRE-RETRIEVAL — Step 2: Query rewriting.
-        if (queryRewritingEnabled) {
-            preparedRequest =
-                    queryRewritingService.rewrite(preparedRequest);
+        List<DocumentSearchResponse> anchors;
+
+        if (multiQueryEnabled) {
+
+            // Multi-query generates alternatives directly.
+            // Avoid a separate query rewriting LLM call.
+            anchors = multiQuerySearch(preparedRequest);
+
+        } else {
+
+            // Existing single-query rewriting.
+            if (queryRewritingEnabled) {
+                preparedRequest =
+                        queryRewritingService.rewrite(preparedRequest);
+            }
+
+            anchors = retrieveCandidates(preparedRequest);
         }
 
-        // CANDIDATE RETRIEVAL — Select search strategy.
-        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
-            return keywordSearch(preparedRequest);
+        // Preserve existing behavior for keyword and hybrid search.
+        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)
+                || "HYBRID".equalsIgnoreCase(retrievalStrategy)) {
+            return anchors;
         }
 
-        if ("HYBRID".equalsIgnoreCase(retrievalStrategy)) {
-            return hybridSearch(preparedRequest);
-        }
-
-        var anchors = semanticSearch(preparedRequest);
-
-        // POST-RETRIEVAL — Existing semantic neighbor expansion.
+        // Preserve semantic neighbor expansion.
         return neighborRetrievalService.expand(
                 anchors,
                 neighborRadius
         );
+    }
+
+    private List<DocumentSearchResponse> multiQuerySearch(
+            DocumentSearchRequest request
+    ) {
+
+        // STEP 1: Generate original + alternative queries.
+        var requests = multiQueryService.generate(request);
+
+        // STEP 2: Retrieve candidates for every query.
+        List<List<DocumentSearchResponse>> rankedLists =
+                requests.stream()
+                        .map(this::retrieveCandidates)
+                        .toList();
+
+        // If no alternative was generated, preserve original ranking.
+        if (rankedLists.size() == 1) {
+            return rankedLists.get(0);
+        }
+
+        // STEP 3: Merge rankings and keep final Top K.
+        return reciprocalRankFusionService.fuse(
+                rankedLists,
+                request.topK()
+        );
+    }
+
+    private List<DocumentSearchResponse> retrieveCandidates(
+            DocumentSearchRequest request
+    ) {
+
+        if ("KEYWORD".equalsIgnoreCase(retrievalStrategy)) {
+            return keywordSearch(request);
+        }
+
+        if ("HYBRID".equalsIgnoreCase(retrievalStrategy)) {
+            return hybridSearch(request);
+        }
+
+        return semanticSearch(request);
     }
 
     private List<DocumentSearchResponse> semanticSearch(
@@ -91,16 +145,20 @@ public class DocumentSearchService {
         var builder = SearchRequest.builder()
                 .query(request.query())
                 .topK(request.topK())
-                .similarityThreshold(request.similarityThreshold());
+                .similarityThreshold(
+                        request.similarityThreshold()
+                );
 
-        // Apply optional source filtering.
         if (request.source() != null
                 && !request.source().isBlank()) {
 
             var filter = new FilterExpressionBuilder();
 
             builder.filterExpression(
-                    filter.eq("source", request.source()).build()
+                    filter.eq(
+                            "source",
+                            request.source()
+                    ).build()
             );
         }
 
@@ -137,7 +195,8 @@ public class DocumentSearchService {
 
         var keywordResults = keywordSearch(request);
 
-        return reciprocalRankFusion.fuse(
+        // First fusion: merge semantic and keyword rankings.
+        return reciprocalRankFusionService.fuse(
                 semanticResults,
                 keywordResults,
                 request.topK()

@@ -5,51 +5,58 @@ import org.springframework.stereotype.Component;
 
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
 @Component
 public class ReciprocalRankFusionService {
 
-    // RRF smoothing constant, independent of TopK.
     private static final int RRF_K = 60;
 
+    // Existing method used by Hybrid Search.
     public List<DocumentSearchResponse> fuse(
             List<DocumentSearchResponse> semanticResults,
             List<DocumentSearchResponse> keywordResults,
             int topK
     ) {
 
-        // Store each chunk once using its unique ID.
-        Map<String, DocumentSearchResponse> documents = new HashMap<>();
+        return fuse(
+                List.of(semanticResults, keywordResults),
+                topK
+        );
+    }
 
-        // Accumulate RRF scores from both search engines.
+    // NEW: Support any number of ranked result lists.
+    public List<DocumentSearchResponse> fuse(
+            List<List<DocumentSearchResponse>> rankedLists,
+            int topK
+    ) {
+
+        Map<String, DocumentSearchResponse> documents =
+                new HashMap<>();
+
         Map<String, Double> scores = new HashMap<>();
 
-        // Calculate contributions from semantic ranking.
-        accumulateScores(semanticResults, documents, scores);
-
-        // Calculate contributions from keyword ranking.
-        accumulateScores(keywordResults, documents, scores);
+        // Accumulate RRF contributions from every search.
+        for (var results : rankedLists) {
+            accumulateScores(results, documents, scores);
+        }
 
         return scores.entrySet()
                 .stream()
-
-                // Sort by descending RRF score.
-                // Use chunk ID to resolve ties deterministically.
                 .sorted(
                         Map.Entry.<String, Double>comparingByValue(
                                 Comparator.reverseOrder()
                         ).thenComparing(Map.Entry.comparingByKey())
                 )
 
-                // Keep only the best K chunks.
+                // Keep the final context budget fixed.
                 .limit(topK)
 
-                // Replace the original score with the RRF score.
                 .map(entry -> {
-                    DocumentSearchResponse document =
-                            documents.get(entry.getKey());
+
+                    var document = documents.get(entry.getKey());
 
                     return new DocumentSearchResponse(
                             document.id(),
@@ -67,29 +74,31 @@ public class ReciprocalRankFusionService {
             Map<String, Double> scores
     ) {
 
-        // Each engine should contribute once per chunk.
-        var seen = new java.util.HashSet<String>();
+        // Each ranking contributes once per chunk.
+        var seen = new HashSet<String>();
 
         for (int i = 0; i < results.size(); i++) {
 
-            DocumentSearchResponse document = results.get(i);
+            var document = results.get(i);
 
             if (!seen.add(document.id())) {
                 continue;
             }
 
-            // Ranking starts at 1, Java indexes start at 0.
             int rank = i + 1;
 
-            // Apply the RRF formula.
             double rrfScore = 1.0 / (RRF_K + rank);
 
-            // Avoid storing duplicate chunks.
-            documents.putIfAbsent(document.id(), document);
+            documents.putIfAbsent(
+                    document.id(),
+                    document
+            );
 
-            // Add contributions when both engines
-            // retrieve the same chunk.
-            scores.merge(document.id(), rrfScore, Double::sum);
+            scores.merge(
+                    document.id(),
+                    rrfScore,
+                    Double::sum
+            );
         }
     }
 }
