@@ -18,6 +18,8 @@ public class DocumentIngestionService {
     private final VectorStore vectorStore;
 
     private final EmbeddingModel embeddingModel;
+    private final JavaCodeChunker javaCodeChunker;
+    private final PropertiesChunker propertiesChunker;
     private final TokenTextSplitter textSplitter =
             TokenTextSplitter.builder()
                     .withChunkSize(500)
@@ -25,14 +27,28 @@ public class DocumentIngestionService {
                     .build();
 
     public DocumentIngestionService(VectorStore vectorStore,
-                                    EmbeddingModel embeddingModel) {
+                                    EmbeddingModel embeddingModel,
+                                    JavaCodeChunker javaCodeChunker,
+                                    PropertiesChunker propertiesChunker) {
         this.vectorStore = vectorStore;
         this.embeddingModel = embeddingModel;
+        this.javaCodeChunker = javaCodeChunker;
+        this.propertiesChunker = propertiesChunker;
     }
 
+    // Preserve compatibility with existing ingestion calls.
     public DocumentIngestionResponse ingest(
             String filename,
             String content
+    ) {
+        return ingest(filename, content, Set.of());
+    }
+
+    // Overload supporting approved configuration keys.
+    public DocumentIngestionResponse ingest(
+            String filename,
+            String content,
+            Set<String> approvedConfigKeys
     ) {
 
         Document document = new Document(
@@ -40,9 +56,27 @@ public class DocumentIngestionService {
                 Map.of("source", filename)
         );
 
-        // List<Document> chunks = splitBySections(document); this is for structured splitting
+        String normalizedFilename =
+                filename.toLowerCase(Locale.ROOT);
 
-        List<Document> chunks = splitSemantically(document);
+        List<Document> chunks;
+
+        // Select the appropriate chunking strategy.
+        if (normalizedFilename.endsWith(".java")) {
+
+            chunks = javaCodeChunker.split(document);
+
+        } else if (normalizedFilename.endsWith(".properties")) {
+
+            chunks = propertiesChunker.split(
+                    document,
+                    approvedConfigKeys
+            );
+
+        } else {
+
+            chunks = splitSemantically(document);
+        }
 
         List<Document> enrichedChunks = new ArrayList<>();
 
