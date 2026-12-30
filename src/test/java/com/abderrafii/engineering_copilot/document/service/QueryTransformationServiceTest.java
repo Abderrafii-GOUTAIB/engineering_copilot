@@ -1,10 +1,8 @@
-package com.abderrafii.engineering_copilot.document;
+package com.abderrafii.engineering_copilot.document.service;
 
 import com.abderrafii.engineering_copilot.document.model.DocumentSearchRequest;
 import com.abderrafii.engineering_copilot.document.model.QueryMetadata;
 import com.abderrafii.engineering_copilot.document.repository.SourceRepository;
-import com.abderrafii.engineering_copilot.document.service.LlmQueryMetadataExtractor;
-import com.abderrafii.engineering_copilot.document.service.QueryTransformationService;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
